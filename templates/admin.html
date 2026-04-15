@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-card admin-hero">
+    <div class="hero-copy">
+        <p class="eyebrow">Painel Administrativo</p>
+        <h1>Governança documental para manter o catálogo técnico confiável.</h1>
+        <p class="hero-text">
+            Este painel concentra a visão de revisão, status do catálogo, distribuição por categoria
+            e o padrão mínimo esperado para publicação de cada software.
+        </p>
+    </div>
+    <div class="hero-panel">
+        <p class="panel-label">Estado atual</p>
+        <div class="hero-panel-block">
+            <span>Homologados</span>
+            <strong>{{ admin_metrics.statuses.get("Homologado", 0) }}</strong>
+        </div>
+        <div class="hero-panel-block">
+            <span>Em validação</span>
+            <strong>{{ admin_metrics.statuses.get("Em validação", 0) }}</strong>
+        </div>
+        <div class="hero-panel-block">
+            <span>Obsoletos ou restritos</span>
+            <strong>{{ admin_metrics.statuses.get("Obsoleto", 0) + admin_metrics.statuses.get("Uso restrito", 0) }}</strong>
+        </div>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Seguranca</p>
+            <h2>Tratamento de credenciais na documentacao</h2>
+        </div>
+        <p>Material tecnico deve referenciar acesso, owner e processo formal, nunca expor senha ou segredo em texto aberto.</p>
+    </div>
+
+    <div class="security-alert">
+        <strong>Acao imediata recomendada</strong>
+        <p>Se as credenciais vistas no Confluence forem reais, remova o conteudo sensivel, rotacione os acessos publicados e valide quem ainda precisa desse privilegio.</p>
+    </div>
+
+    <div class="admin-grid">
+        {% for item in security_guardrails %}
+        <article class="detail-card security-card">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Taxonomia</p>
+            <h2>Distribuição por categoria e ownership</h2>
+        </div>
+        <p>Base para organizar governança, backlog de revisão e futura integração com Confluence.</p>
+    </div>
+
+    <div class="admin-grid">
+        <article class="detail-card">
+            <h3>Categorias</h3>
+            <ul class="detail-bullets">
+                {% for category, total in admin_metrics.categories %}
+                <li>{{ category }} — {{ total }} itens</li>
+                {% endfor %}
+            </ul>
+        </article>
+
+        <article class="detail-card">
+            <h3>Owners identificados</h3>
+            <ul class="detail-bullets">
+                {% for owner in admin_metrics.owners %}
+                <li>{{ owner }}</li>
+                {% endfor %}
+            </ul>
+        </article>
+
+        <article class="detail-card">
+            <h3>Padrão mínimo</h3>
+            <ul class="detail-bullets">
+                {% for item in document_standard %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </article>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Review Queue</p>
+            <h2>Documentos e softwares que pedem ação</h2>
+        </div>
+        <p>Priorize primeiro revisão vencida, depois itens em validação e conteúdos sem padrão completo.</p>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Software</th>
+                    <th>Categoria</th>
+                    <th>Owner</th>
+                    <th>Status documental</th>
+                    <th>Janela de revisão</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in review_queue %}
+                <tr>
+                    <td><a href="{{ url_for('software_detail', slug=item.slug) }}">{{ item.name }}</a></td>
+                    <td>{{ item.category }}</td>
+                    <td>{{ item.owner }}</td>
+                    <td>{{ item.documentation_status }}</td>
+                    <td>{{ item.review_window }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Rituais</p>
+            <h2>Cadências administrativas recomendadas</h2>
+        </div>
+        <p>Práticas curtas e recorrentes para evitar catálogos desatualizados e instaladores órfãos.</p>
+    </div>
+
+    <div class="playbook-column playbook-grid">
+        {% for action in admin_playbook %}
+        <article class="playbook-card">
+            <span>{{ action.cadence }}</span>
+            <h3>{{ action.title }}</h3>
+            <p>{{ action.description }}</p>
+            <strong>{{ action.owner }}</strong>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

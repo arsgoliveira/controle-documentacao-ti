@@ -1,0 +1,966 @@
+[
+    {
+        "slug": "pc400",
+        "name": "PC400",
+        "category": "Programas de Campo",
+        "owner": "Equipe de Suporte de Campo",
+        "owner_area": "Operações",
+        "manufacturer": "Fornecedor homologado sob contrato",
+        "purpose": "Aplicação utilizada na preparação e manutenção das máquinas dos técnicos de campo.",
+        "summary": "Software crítico para operação de campo, com dependências de comunicação e configuração inicial controlada.",
+        "audience": "Técnicos de campo e TI local",
+        "criticality": "Alta",
+        "status": "Homologado",
+        "documentation_status": "Publicado",
+        "review_window": "Vence em 15 dias",
+        "homologated_version": "4.2.1",
+        "previous_versions": ["4.1.8", "4.0.9"],
+        "supported_os": ["Windows 10 Pro", "Windows 11 Pro"],
+        "official_site": null,
+        "download_url": null,
+        "repository_path": "\\\\srv-arquivos\\Programas\\01_Campo\\PC400\\Instalador_Homologado\\PC400_v4.2.1_x64_homologado.exe",
+        "archive_path": "\\\\srv-arquivos\\Programas\\01_Campo\\PC400\\Versoes_Anteriores\\",
+        "installer_filename": "PC400_v4.2.1_x64_homologado.exe",
+        "update_method": "Revisão controlada em site do desenvolvedor ou portal do fornecedor",
+        "update_steps": [
+            "Consultar a fonte oficial do fornecedor para verificar se existe nova versão liberada.",
+            "Baixar a nova versão para a área de Staging do PC400 e registrar data da obtenção.",
+            "Executar validação técnica em equipamento de teste antes de promover a versão.",
+            "Mover o instalador homologado anterior para a pasta Versoes_Anteriores com identificação de data.",
+            "Promover a nova versão para a pasta Atual e atualizar a ficha técnica no portal e no Confluence."
+        ],
+        "document_modules": [
+            {
+                "title": "Documento de instalação",
+                "status": "Publicado",
+                "description": "Passo a passo de instalação do PC400 com dependências, permissões e evidências mínimas."
+            },
+            {
+                "title": "Documento de configuração",
+                "status": "Publicado",
+                "description": "Perfil de comunicação, diretórios padrão, idioma e parâmetros operacionais."
+            },
+            {
+                "title": "Documento de atualização",
+                "status": "Em revisão",
+                "description": "Fluxo de busca de nova versão, download controlado e arquivamento da versão anterior."
+            }
+        ],
+        "requires_license": true,
+        "dependencies": [
+            ".NET Desktop Runtime",
+            "Driver USB do equipamento",
+            "Permissão administrativa local"
+        ],
+        "installation_steps": [
+            "Validar se o notebook está no padrão corporativo e com perfil administrativo temporário.",
+            "Executar o instalador homologado armazenado no repositório interno.",
+            "Selecionar a instalação completa com componentes de comunicação habilitados.",
+            "Reiniciar o equipamento ao término para registrar serviços e drivers."
+        ],
+        "configuration_steps": [
+            "Configurar o diretório padrão de exportação conforme a convenção da equipe de campo.",
+            "Aplicar o perfil de comunicação da unidade operacional correspondente.",
+            "Validar idioma, unidade de medida e parâmetros de sincronização."
+        ],
+        "validation_steps": [
+            "Abrir a aplicação sem erro de licença.",
+            "Confirmar a versão 4.2.1 na tela Sobre.",
+            "Executar teste de comunicação com equipamento homologado."
+        ],
+        "troubleshooting": [
+            {
+                "symptom": "Aplicação abre sem detectar o equipamento.",
+                "cause": "Driver USB não instalado ou porta bloqueada.",
+                "action": "Reinstalar driver homologado e testar outra porta física.",
+                "escalation": "Escalar para Infraestrutura de Campo se persistir."
+            },
+            {
+                "symptom": "Erro de licença no primeiro acesso.",
+                "cause": "Perfil não recebeu chave ou ativação ficou corrompida.",
+                "action": "Reaplicar chave conforme procedimento interno e registrar evidência.",
+                "escalation": "Acionar responsável funcional do contrato."
+            }
+        ],
+        "versions": [
+            {"version": "4.2.1", "validated_on": "2026-04-10", "status": "Homologado"},
+            {"version": "4.1.8", "validated_on": "2025-12-05", "status": "Retido para rollback"},
+            {"version": "4.0.9", "validated_on": "2025-08-19", "status": "Arquivado"}
+        ],
+        "related_documents": [
+            "Checklist de implantação em notebook de campo",
+            "Runbook de falha de comunicação PC400"
+        ]
+    },
+    {
+        "slug": "s3-browser",
+        "name": "S3 Browser",
+        "category": "Programas Gerais",
+        "owner": "Infraestrutura Cloud",
+        "owner_area": "Infraestrutura",
+        "manufacturer": "NetSDK Software",
+        "purpose": "Cliente para acesso controlado a buckets S3 utilizados por times operacionais e de dados.",
+        "summary": "Aplicação de apoio para upload, download e conferência de objetos em buckets autorizados.",
+        "audience": "Infraestrutura, dados e suporte avançado",
+        "criticality": "Média",
+        "status": "Homologado",
+        "documentation_status": "Publicado",
+        "review_window": "Dentro do prazo",
+        "homologated_version": "12.4.1",
+        "previous_versions": ["11.8.9"],
+        "supported_os": ["Windows 10 Pro", "Windows 11 Pro"],
+        "official_site": "https://s3browser.com",
+        "download_url": "https://s3browser.com/download.php",
+        "repository_path": "\\\\srv-arquivos\\Programas\\03_Gerais\\S3_Browser\\Instalador_Homologado\\S3Browser_v12.4.1_x64_homologado.exe",
+        "installer_filename": "S3Browser_v12.4.1_x64_homologado.exe",
+        "requires_license": false,
+        "dependencies": [
+            "Credencial IAM de uso controlado",
+            "Conectividade HTTPS",
+            "Permissão administrativa local"
+        ],
+        "installation_steps": [
+            "Baixar a versão homologada pelo repositório interno ou site oficial validado.",
+            "Executar instalação padrão com atalho local habilitado.",
+            "Bloquear atualização automática fora da cadência homologada."
+        ],
+        "configuration_steps": [
+            "Cadastrar perfil com Access Key temporária ou perfil de serviço aprovado.",
+            "Definir bucket padrão e política de upload segura.",
+            "Habilitar trilha de logs quando a operação exigir evidência."
+        ],
+        "validation_steps": [
+            "Confirmar login no perfil homologado.",
+            "Listar objetos do bucket autorizado.",
+            "Executar download de teste em diretório temporário."
+        ],
+        "troubleshooting": [
+            {
+                "symptom": "Erro AccessDenied ao listar bucket.",
+                "cause": "Perfil IAM sem permissão ou bucket incorreto.",
+                "action": "Validar ARN permitido e revisar política associada.",
+                "escalation": "Escalar para time Cloud se o acesso estiver correto no pedido."
+            }
+        ],
+        "versions": [
+            {"version": "12.4.1", "validated_on": "2026-03-21", "status": "Homologado"},
+            {"version": "11.8.9", "validated_on": "2025-10-14", "status": "Retido para compatibilidade"}
+        ],
+        "related_documents": [
+            "Padrão de acesso a buckets operacionais",
+            "Checklist de criação de credenciais temporárias"
+        ]
+    },
+    {
+        "slug": "opencpn",
+        "name": "OpenCPN",
+        "category": "Programas de Campo",
+        "owner": "Coordenação de Campo",
+        "owner_area": "Operações",
+        "manufacturer": "OpenCPN Community",
+        "purpose": "Software utilizado em cenários de navegação, operação embarcada e conferência de cartas.",
+        "summary": "Ferramenta crítica para ambientes de campo que dependem de navegação assistida e configuração de cartas.",
+        "audience": "Técnicos de campo",
+        "criticality": "Alta",
+        "status": "Homologado",
+        "documentation_status": "Publicado",
+        "review_window": "Dentro do prazo",
+        "homologated_version": "5.8.4",
+        "previous_versions": ["5.6.2"],
+        "supported_os": ["Windows 10 Pro"],
+        "official_site": "https://opencpn.org",
+        "download_url": "https://opencpn.org/OpenCPN/info/downloadopencpn.html",
+        "repository_path": "\\\\srv-arquivos\\Programas\\01_Campo\\OpenCPN\\Instalador_Homologado\\OpenCPN_v5.8.4_x64_homologado.exe",
+        "installer_filename": "OpenCPN_v5.8.4_x64_homologado.exe",
+        "requires_license": false,
+        "dependencies": [
+            "Cartas náuticas homologadas",
+            "Permissão administrativa local"
+        ],
+        "installation_steps": [
+            "Executar o instalador padrão da versão homologada.",
+            "Selecionar módulos visuais recomendados pela operação.",
+            "Garantir criação do diretório base de cartas."
+        ],
+        "configuration_steps": [
+            "Importar o pacote de cartas homologadas.",
+            "Configurar idioma, diretório de dados e perfil de rastreio.",
+            "Validar plugins liberados pela TI."
+        ],
+        "validation_steps": [
+            "Abrir a aplicação sem falha gráfica.",
+            "Carregar ao menos uma carta homologada.",
+            "Validar acesso às opções de navegação."
+        ],
+        "troubleshooting": [
+            {
+                "symptom": "Carta não carrega após instalação.",
+                "cause": "Diretório incorreto ou pacote não homologado.",
+                "action": "Reimportar cartas a partir do repositório oficial interno.",
+                "escalation": "Escalar para Coordenação de Campo."
+            }
+        ],
+        "versions": [
+            {"version": "5.8.4", "validated_on": "2026-02-28", "status": "Homologado"},
+            {"version": "5.6.2", "validated_on": "2025-07-04", "status": "Arquivado"}
+        ],
+        "related_documents": [
+            "Runbook de atualização de cartas",
+            "Checklist operacional embarcado"
+        ]
+    },
+    {
+        "slug": "dbeaver",
+        "name": "DBeaver",
+        "category": "Programas Dev-Dados",
+        "owner": "Engenharia de Dados",
+        "owner_area": "Dados",
+        "manufacturer": "DBeaver Corp",
+        "purpose": "Cliente de banco de dados para análise, manutenção controlada e suporte avançado.",
+        "summary": "Ferramenta usada por analistas e administradores para conexão segura com bases homologadas.",
+        "audience": "Dados, BI e suporte avançado",
+        "criticality": "Média",
+        "status": "Homologado",
+        "documentation_status": "Publicado",
+        "review_window": "Vence em 15 dias",
+        "homologated_version": "25.0.2",
+        "previous_versions": ["24.3.5"],
+        "supported_os": ["Windows 10 Pro", "Windows 11 Pro"],
+        "official_site": "https://dbeaver.io",
+        "download_url": "https://dbeaver.io/download/",
+        "repository_path": "\\\\srv-arquivos\\Programas\\02_Dev_Dados\\DBeaver\\Instalador_Homologado\\DBeaver_v25.0.2_x64_homologado.exe",
+        "installer_filename": "DBeaver_v25.0.2_x64_homologado.exe",
+        "requires_license": false,
+        "dependencies": [
+            "Driver JDBC homologado",
+            "VPN quando o acesso for remoto",
+            "Perfil de acesso aprovado"
+        ],
+        "installation_steps": [
+            "Executar a versão homologada e selecionar modo de instalação por máquina.",
+            "Habilitar associação de drivers padrão aprovados.",
+            "Bloquear updates automáticos fora da janela de homologação."
+        ],
+        "configuration_steps": [
+            "Importar templates de conexão aprovados pela área de dados.",
+            "Configurar workspace local fora da área do usuário temporário.",
+            "Registrar diretório padrão de exportação e logs."
+        ],
+        "validation_steps": [
+            "Abrir o DBeaver e confirmar versão homologada.",
+            "Testar conexão com base de homologação.",
+            "Executar consulta simples sem erro de driver."
+        ],
+        "troubleshooting": [
+            {
+                "symptom": "Erro de driver ao abrir conexão.",
+                "cause": "Biblioteca JDBC ausente ou corrompida.",
+                "action": "Reimportar o driver homologado pelo template interno.",
+                "escalation": "Escalar para Engenharia de Dados."
+            }
+        ],
+        "versions": [
+            {"version": "25.0.2", "validated_on": "2026-04-03", "status": "Homologado"},
+            {"version": "24.3.5", "validated_on": "2025-11-17", "status": "Retido para rollback"}
+        ],
+        "related_documents": [
+            "Procedimento de acesso a bases internas",
+            "Padrão de exportação segura de consultas"
+        ]
+    },
+    {
+        "slug": "anydesk",
+        "name": "AnyDesk",
+        "category": "Utilitários",
+        "owner": "Service Desk",
+        "owner_area": "Suporte",
+        "manufacturer": "AnyDesk Software GmbH",
+        "purpose": "Ferramenta de acesso remoto para atendimento assistido, com uso controlado e rastreável.",
+        "summary": "Cliente de suporte remoto aprovado para cenários específicos de atendimento e apoio a campo.",
+        "audience": "Service Desk e operações",
+        "criticality": "Média",
+        "status": "Uso restrito",
+        "documentation_status": "Publicado",
+        "review_window": "Dentro do prazo",
+        "homologated_version": "9.0.3",
+        "previous_versions": ["8.1.0"],
+        "supported_os": ["Windows 10 Pro", "Windows 11 Pro"],
+        "official_site": "https://anydesk.com",
+        "download_url": "https://anydesk.com/pt/downloads/windows",
+        "repository_path": "\\\\srv-arquivos\\Programas\\06_Utilitarios_TI\\AnyDesk\\Instalador_Homologado\\AnyDesk_v9.0.3_x64_uso_restrito.exe",
+        "installer_filename": "AnyDesk_v9.0.3_x64_uso_restrito.exe",
+        "requires_license": true,
+        "dependencies": [
+            "Conta autorizada",
+            "Perfil de atendimento liberado",
+            "Aceite do usuário atendido"
+        ],
+        "installation_steps": [
+            "Executar instalador homologado em modo corporativo.",
+            "Configurar senha não assistida apenas quando aprovado.",
+            "Registrar equipamento no grupo operacional correspondente."
+        ],
+        "configuration_steps": [
+            "Aplicar alias padronizado do equipamento.",
+            "Bloquear recursos não autorizados de transferência de arquivos.",
+            "Vincular política de logs quando aplicável."
+        ],
+        "validation_steps": [
+            "Validar conexão remota para estação de homologação.",
+            "Confirmar registro do equipamento no console.",
+            "Testar encerramento de sessão com rastreabilidade."
+        ],
+        "troubleshooting": [
+            {
+                "symptom": "Conexão não autorizada pelo console.",
+                "cause": "Equipamento fora do grupo ou licença indisponível.",
+                "action": "Revisar associação do cliente e consumo de licença.",
+                "escalation": "Escalar para Service Desk líder."
+            }
+        ],
+        "versions": [
+            {"version": "9.0.3", "validated_on": "2026-03-12", "status": "Uso restrito"},
+            {"version": "8.1.0", "validated_on": "2025-09-10", "status": "Arquivado"}
+        ],
+        "related_documents": [
+            "Política de acesso remoto",
+            "Runbook de suporte assistido"
+        ]
+    },
+    {
+        "slug": "castaway-ctd",
+        "name": "CastAway CTD",
+        "category": "Programas de Campo",
+        "owner": "Laboratório Operacional",
+        "owner_area": "Operações",
+        "manufacturer": "YSI / Xylem",
+        "purpose": "Aplicação de apoio para coleta e sincronização de dados em equipamentos CastAway CTD.",
+        "summary": "Software voltado ao fluxo de campo com exigência de validação funcional após implantação.",
+        "audience": "Técnicos de campo e laboratório",
+        "criticality": "Alta",
+        "status": "Em validação",
+        "documentation_status": "Em revisão",
+        "review_window": "Revisão vencida",
+        "homologated_version": "1.5.0",
+        "previous_versions": ["1.4.2"],
+        "supported_os": ["Windows 10 Pro"],
+        "official_site": null,
+        "download_url": null,
+        "repository_path": "\\\\srv-arquivos\\Programas\\01_Campo\\CastAway_CTD\\Instalador_Homologado\\CastAwayCTD_v1.5.0_x64_validacao.exe",
+        "installer_filename": "CastAwayCTD_v1.5.0_x64_validacao.exe",
+        "requires_license": false,
+        "dependencies": [
+            "Driver serial do equipamento",
+            "Perfil local com USB liberado"
+        ],
+        "installation_steps": [
+            "Executar a versão em validação somente em estações de teste.",
+            "Instalar driver serial homologado.",
+            "Registrar evidência fotográfica da tela inicial."
+        ],
+        "configuration_steps": [
+            "Selecionar porta correta do equipamento.",
+            "Configurar diretório de sincronização aprovado pela operação.",
+            "Aplicar perfil padrão de exportação."
+        ],
+        "validation_steps": [
+            "Ler equipamento de teste.",
+            "Exportar arquivo de amostra.",
+            "Confirmar integridade do arquivo gerado."
+        ],
+        "troubleshooting": [
+            {
+                "symptom": "Equipamento não aparece na lista serial.",
+                "cause": "Driver não aplicado ou bloqueio de porta.",
+                "action": "Reinstalar driver e testar nova enumeração USB.",
+                "escalation": "Escalar para suporte de campo."
+            }
+        ],
+        "versions": [
+            {"version": "1.5.0", "validated_on": "2026-04-02", "status": "Em validação"},
+            {"version": "1.4.2", "validated_on": "2025-06-30", "status": "Homologado antigo"}
+        ],
+        "related_documents": [
+            "Checklist de validação de software de campo",
+            "Procedimento de coleta e exportação"
+        ]
+    },
+    {
+        "slug": "hoboware",
+        "name": "HOBOware",
+        "category": "Programas de Campo",
+        "owner": "Instrumentação",
+        "owner_area": "Operações",
+        "manufacturer": "Onset",
+        "purpose": "Ferramenta para leitura, configuração e exportação de dados de registradores HOBO.",
+        "summary": "Aplicação importante para instrumentação e coleta de dados, com pacote mantido por compatibilidade.",
+        "audience": "Instrumentação e campo",
+        "criticality": "Média",
+        "status": "Obsoleto",
+        "documentation_status": "Publicado",
+        "review_window": "Revisão vencida",
+        "homologated_version": "3.7.21",
+        "previous_versions": ["3.7.18"],
+        "supported_os": ["Windows 10 Pro"],
+        "official_site": "https://www.onsetcomp.com/products/software/hoboware",
+        "download_url": "https://www.onsetcomp.com/products/software/hoboware",
+        "repository_path": "\\\\srv-arquivos\\Programas\\01_Campo\\HOBOware\\Arquivado\\HOBOware_v3.7.21_legado.exe",
+        "installer_filename": "HOBOware_v3.7.21_legado.exe",
+        "requires_license": false,
+        "dependencies": [
+            "Driver do logger",
+            "Compatibilidade com firmware legado"
+        ],
+        "installation_steps": [
+            "Instalar apenas quando houver necessidade de atender logger legado.",
+            "Executar em máquina autorizada pela Instrumentação.",
+            "Registrar que o uso é excepcional."
+        ],
+        "configuration_steps": [
+            "Configurar diretório de exportação temporário.",
+            "Aplicar perfil compatível com logger legado.",
+            "Desabilitar sincronizações não suportadas."
+        ],
+        "validation_steps": [
+            "Abrir aplicação em modo compatibilidade.",
+            "Ler logger legado de teste.",
+            "Exportar arquivo CSV."
+        ],
+        "troubleshooting": [
+            {
+                "symptom": "Aplicação encerra ao abrir logger antigo.",
+                "cause": "Incompatibilidade com firmware específico.",
+                "action": "Executar estação legado homologada ou reverter para versão anterior.",
+                "escalation": "Escalar para Instrumentação."
+            }
+        ],
+        "versions": [
+            {"version": "3.7.21", "validated_on": "2024-12-11", "status": "Obsoleto controlado"},
+            {"version": "3.7.18", "validated_on": "2024-05-09", "status": "Rollback"}
+        ],
+        "related_documents": [
+            "Matriz de softwares legados",
+            "Procedimento de extração de dados HOBO"
+        ]
+    },
+    {
+        "slug": "office-365",
+        "name": "Office 365",
+        "category": "Programas Gerais",
+        "owner": "Service Desk",
+        "owner_area": "Suporte",
+        "manufacturer": "Microsoft",
+        "purpose": "Suíte corporativa de produtividade utilizada para e-mail, colaboração e documentos.",
+        "summary": "Item de alta recorrência em suporte, onboarding e reinstalação de estações corporativas.",
+        "audience": "Usuários corporativos e suporte",
+        "criticality": "Alta",
+        "status": "Homologado",
+        "documentation_status": "Publicado",
+        "review_window": "Dentro do prazo",
+        "homologated_version": "Apps Empresarial 2026.1",
+        "previous_versions": ["2025.3"],
+        "supported_os": ["Windows 10 Pro", "Windows 11 Pro"],
+        "official_site": "https://www.microsoft.com/microsoft-365",
+        "download_url": "https://www.microsoft.com/microsoft-365",
+        "repository_path": "\\\\srv-arquivos\\Programas\\03_Gerais\\Office_365\\Instalador_Homologado\\Office365_2026.1.odt",
+        "installer_filename": "Office365_2026.1.odt",
+        "requires_license": true,
+        "dependencies": [
+            "Conta corporativa ativa",
+            "Conectividade com serviços Microsoft",
+            "Perfil com permissão de instalação"
+        ],
+        "installation_steps": [
+            "Executar pacote homologado com configuração padrão da organização.",
+            "Selecionar arquitetura correta da estação.",
+            "Concluir instalação e validar login do usuário."
+        ],
+        "configuration_steps": [
+            "Entrar com conta corporativa.",
+            "Validar ativação automática e políticas de salvamento.",
+            "Confirmar idioma, OneDrive e canais padrão."
+        ],
+        "validation_steps": [
+            "Abrir Word ou Outlook sem erro de licença.",
+            "Confirmar conta autenticada.",
+            "Executar teste simples de abertura de arquivo."
+        ],
+        "troubleshooting": [
+            {
+                "symptom": "Office solicita ativação repetidamente.",
+                "cause": "Falha de licenciamento ou sessão corrompida.",
+                "action": "Revalidar conta, limpar credenciais e reparar instalação.",
+                "escalation": "Escalar para administradores M365 se persistir."
+            }
+        ],
+        "versions": [
+            {"version": "Apps Empresarial 2026.1", "validated_on": "2026-04-04", "status": "Homologado"},
+            {"version": "2025.3", "validated_on": "2025-12-09", "status": "Rollback"}
+        ],
+        "related_documents": [
+            "KB de falha de ativação",
+            "Procedimento de reinstalação do pacote Office"
+        ]
+    },
+    {
+        "slug": "teamviewer",
+        "name": "TeamViewer",
+        "category": "Utilitários",
+        "owner": "Service Desk",
+        "owner_area": "Suporte",
+        "manufacturer": "TeamViewer GmbH",
+        "purpose": "Ferramenta de acesso remoto utilizada em cenários específicos de atendimento assistido.",
+        "summary": "Cliente remoto legado ainda referenciado na documentação atual, mas com uso controlado.",
+        "audience": "Suporte e atendimento remoto",
+        "criticality": "Média",
+        "status": "Uso restrito",
+        "documentation_status": "Publicado",
+        "review_window": "Vence em 15 dias",
+        "homologated_version": "15.53",
+        "previous_versions": ["15.45"],
+        "supported_os": ["Windows 10 Pro", "Windows 11 Pro"],
+        "official_site": "https://www.teamviewer.com",
+        "download_url": "https://www.teamviewer.com/pt-br/download/windows/",
+        "repository_path": "\\\\srv-arquivos\\Programas\\06_Utilitarios_TI\\TeamViewer\\Instalador_Homologado\\TeamViewer_v15.53_uso_restrito.exe",
+        "installer_filename": "TeamViewer_v15.53_uso_restrito.exe",
+        "requires_license": true,
+        "dependencies": [
+            "Conta autorizada",
+            "Grupo de dispositivos aprovado"
+        ],
+        "installation_steps": [
+            "Executar o cliente homologado.",
+            "Instalar em modo corporativo.",
+            "Registrar equipamento no grupo de suporte correspondente."
+        ],
+        "configuration_steps": [
+            "Aplicar alias padronizado.",
+            "Desabilitar recursos não autorizados.",
+            "Validar política de acesso não assistido quando permitido."
+        ],
+        "validation_steps": [
+            "Testar sessão remota controlada.",
+            "Confirmar associação à conta correta.",
+            "Validar encerramento da sessão."
+        ],
+        "troubleshooting": [
+            {
+                "symptom": "Sessão não inicia no console.",
+                "cause": "Cliente fora do grupo ou licença inválida.",
+                "action": "Reassociar dispositivo e validar perfil.",
+                "escalation": "Escalar para coordenação de Service Desk."
+            }
+        ],
+        "versions": [
+            {"version": "15.53", "validated_on": "2026-03-27", "status": "Uso restrito"},
+            {"version": "15.45", "validated_on": "2025-11-20", "status": "Rollback"}
+        ],
+        "related_documents": [
+            "Política de acesso remoto",
+            "Runbook de suporte remoto assistido"
+        ]
+    },
+    {
+        "slug": "view-argonaut",
+        "name": "View Argonaut",
+        "category": "Programas de Campo",
+        "owner": "Coordenação de Operações",
+        "owner_area": "Operações",
+        "manufacturer": "Fornecedor homologado",
+        "purpose": "Aplicação de apoio a leitura e visualização operacional em ambiente de campo.",
+        "summary": "Software específico de campo atualmente documentado em formato de instalação no Confluence.",
+        "audience": "Técnicos de campo",
+        "criticality": "Alta",
+        "status": "Homologado",
+        "documentation_status": "Publicado",
+        "review_window": "Vence em 15 dias",
+        "homologated_version": "3.9.0",
+        "previous_versions": ["3.7.4"],
+        "supported_os": ["Windows 10 Pro"],
+        "official_site": null,
+        "download_url": null,
+        "repository_path": "\\\\srv-arquivos\\Programas\\01_Campo\\View_Argonaut\\Instalador_Homologado\\ViewArgonaut_v3.9.0_x64_homologado.exe",
+        "installer_filename": "ViewArgonaut_v3.9.0_x64_homologado.exe",
+        "requires_license": false,
+        "dependencies": [
+            "Driver do equipamento",
+            "Permissão administrativa"
+        ],
+        "installation_steps": [
+            "Executar instalador homologado.",
+            "Instalar drivers associados ao equipamento.",
+            "Reiniciar estação caso solicitado."
+        ],
+        "configuration_steps": [
+            "Selecionar diretório padrão de dados.",
+            "Ajustar comunicação com dispositivo homologado.",
+            "Validar perfis operacionais."
+        ],
+        "validation_steps": [
+            "Abrir sistema sem erro.",
+            "Ler dispositivo de teste.",
+            "Validar exportação de amostra."
+        ],
+        "troubleshooting": [
+            {
+                "symptom": "Equipamento não responde no software.",
+                "cause": "Driver ou perfil de comunicação incorreto.",
+                "action": "Revisar driver e parâmetros da porta.",
+                "escalation": "Escalar para operação de campo."
+            }
+        ],
+        "versions": [
+            {"version": "3.9.0", "validated_on": "2026-03-18", "status": "Homologado"},
+            {"version": "3.7.4", "validated_on": "2025-08-12", "status": "Retido para rollback"}
+        ],
+        "related_documents": [
+            "Runbook de leitura de dados Argonaut",
+            "Checklist de instalação de softwares de campo"
+        ]
+    },
+    {
+        "slug": "sonutils",
+        "name": "SonUtils",
+        "category": "Programas de Campo",
+        "owner": "Instrumentação",
+        "owner_area": "Operações",
+        "manufacturer": "Fornecedor homologado",
+        "purpose": "Conjunto utilitário para apoio à operação de equipamentos de campo e análise inicial de dados.",
+        "summary": "Ferramenta operacional de campo que exige dependências e diretórios padronizados.",
+        "audience": "Técnicos de campo e instrumentação",
+        "criticality": "Média",
+        "status": "Homologado",
+        "documentation_status": "Publicado",
+        "review_window": "Dentro do prazo",
+        "homologated_version": "2.6.0",
+        "previous_versions": ["2.5.1"],
+        "supported_os": ["Windows 10 Pro"],
+        "official_site": null,
+        "download_url": null,
+        "repository_path": "\\\\srv-arquivos\\Programas\\01_Campo\\SonUtils\\Instalador_Homologado\\SonUtils_v2.6.0_x64_homologado.exe",
+        "installer_filename": "SonUtils_v2.6.0_x64_homologado.exe",
+        "requires_license": false,
+        "dependencies": [
+            "Runtime legado homologado",
+            "Permissão administrativa"
+        ],
+        "installation_steps": [
+            "Executar pacote homologado.",
+            "Instalar runtime associado.",
+            "Configurar diretório padrão de trabalho."
+        ],
+        "configuration_steps": [
+            "Ajustar parâmetros operacionais padrão.",
+            "Configurar pasta de exportação.",
+            "Validar leitura de arquivo de amostra."
+        ],
+        "validation_steps": [
+            "Abrir o utilitário sem erro.",
+            "Processar amostra de teste.",
+            "Confirmar geração do resultado esperado."
+        ],
+        "troubleshooting": [
+            {
+                "symptom": "Erro ao abrir arquivo de entrada.",
+                "cause": "Dependência ausente ou pasta inválida.",
+                "action": "Reinstalar runtime e revisar diretórios.",
+                "escalation": "Escalar para Instrumentação."
+            }
+        ],
+        "versions": [
+            {"version": "2.6.0", "validated_on": "2026-02-06", "status": "Homologado"},
+            {"version": "2.5.1", "validated_on": "2025-09-25", "status": "Rollback"}
+        ],
+        "related_documents": [
+            "Padrão de diretórios operacionais",
+            "Checklist de validação SonUtils"
+        ]
+    },
+    {
+        "slug": "real-time-collector",
+        "name": "Real-Time Collector",
+        "category": "Programas de Campo",
+        "owner": "Operações de Campo",
+        "owner_area": "Operações",
+        "manufacturer": "Fornecedor homologado",
+        "purpose": "Aplicação para coleta e leitura em tempo real de dados operacionais de campo.",
+        "summary": "Software operacional crítico que precisa de validação funcional após configuração.",
+        "audience": "Técnicos de campo",
+        "criticality": "Alta",
+        "status": "Em validação",
+        "documentation_status": "Em revisão",
+        "review_window": "Revisão vencida",
+        "homologated_version": "7.1.0",
+        "previous_versions": ["6.9.8"],
+        "supported_os": ["Windows 10 Pro"],
+        "official_site": null,
+        "download_url": null,
+        "repository_path": "\\\\srv-arquivos\\Programas\\01_Campo\\RealTime_Collector\\Instalador_Homologado\\RealTimeCollector_v7.1.0_validacao.exe",
+        "installer_filename": "RealTimeCollector_v7.1.0_validacao.exe",
+        "requires_license": false,
+        "dependencies": [
+            "Driver de comunicação",
+            "Perfil de rede liberado"
+        ],
+        "installation_steps": [
+            "Instalar versão em validação em estação de teste.",
+            "Aplicar driver e reiniciar o equipamento.",
+            "Registrar evidência da implantação."
+        ],
+        "configuration_steps": [
+            "Configurar endpoint operacional.",
+            "Definir diretório de armazenamento temporário.",
+            "Validar parâmetros de coleta em tempo real."
+        ],
+        "validation_steps": [
+            "Executar leitura de teste.",
+            "Confirmar atualização em tempo real.",
+            "Validar integridade do arquivo exportado."
+        ],
+        "troubleshooting": [
+            {
+                "symptom": "Dados não atualizam em tempo real.",
+                "cause": "Endpoint incorreto ou bloqueio de comunicação.",
+                "action": "Revisar parâmetro de conexão e firewall local.",
+                "escalation": "Escalar para Operações de Campo."
+            }
+        ],
+        "versions": [
+            {"version": "7.1.0", "validated_on": "2026-04-01", "status": "Em validação"},
+            {"version": "6.9.8", "validated_on": "2025-10-07", "status": "Homologado antigo"}
+        ],
+        "related_documents": [
+            "Runbook de falha de coleta em tempo real",
+            "Checklist de validação funcional"
+        ]
+    },
+    {
+        "slug": "hterm",
+        "name": "HTerm",
+        "category": "Utilitários",
+        "owner": "Infraestrutura",
+        "owner_area": "Infraestrutura",
+        "manufacturer": "Tera Term / utilitário homologado",
+        "purpose": "Ferramenta leve para comunicação serial e testes de porta em suporte técnico.",
+        "summary": "Utilitário de apoio para diagnóstico, configuração serial e leitura de retorno em equipamentos.",
+        "audience": "Infraestrutura e suporte avançado",
+        "criticality": "Média",
+        "status": "Homologado",
+        "documentation_status": "Publicado",
+        "review_window": "Dentro do prazo",
+        "homologated_version": "0.8.6",
+        "previous_versions": ["0.8.5"],
+        "supported_os": ["Windows 10 Pro", "Windows 11 Pro"],
+        "official_site": null,
+        "download_url": null,
+        "repository_path": "\\\\srv-arquivos\\Programas\\06_Utilitarios_TI\\HTerm\\Instalador_Homologado\\HTerm_v0.8.6_portable.zip",
+        "installer_filename": "HTerm_v0.8.6_portable.zip",
+        "requires_license": false,
+        "dependencies": [
+            "Porta serial ou conversor USB",
+            "Permissão de execução local"
+        ],
+        "installation_steps": [
+            "Extrair pacote homologado em diretório local.",
+            "Executar binário principal.",
+            "Configurar parâmetros seriais conforme procedimento."
+        ],
+        "configuration_steps": [
+            "Definir COM, baud rate, paridade e stop bits.",
+            "Salvar perfil se necessário.",
+            "Executar teste de retorno."
+        ],
+        "validation_steps": [
+            "Abrir utilitário.",
+            "Listar porta serial correta.",
+            "Receber retorno de teste."
+        ],
+        "troubleshooting": [
+            {
+                "symptom": "COM não aparece para seleção.",
+                "cause": "Driver ausente ou dispositivo não reconhecido.",
+                "action": "Reinstalar driver e validar Gerenciador de Dispositivos.",
+                "escalation": "Escalar para Infraestrutura."
+            }
+        ],
+        "versions": [
+            {"version": "0.8.6", "validated_on": "2026-01-30", "status": "Homologado"},
+            {"version": "0.8.5", "validated_on": "2025-06-14", "status": "Rollback"}
+        ],
+        "related_documents": [
+            "Runbook de comunicação serial",
+            "KB de driver USB serial"
+        ]
+    },
+    {
+        "slug": "seaclear-ii",
+        "name": "SeaClear II",
+        "category": "Programas de Campo",
+        "owner": "Coordenação de Campo",
+        "owner_area": "Operações",
+        "manufacturer": "SeaClear",
+        "purpose": "Aplicação de navegação utilizada em cenários específicos de operação de campo.",
+        "summary": "Software legado ainda presente na documentação atual para suportar parte da operação embarcada.",
+        "audience": "Técnicos de campo",
+        "criticality": "Média",
+        "status": "Obsoleto",
+        "documentation_status": "Publicado",
+        "review_window": "Revisão vencida",
+        "homologated_version": "1.0 legado",
+        "previous_versions": ["1.0 build anterior"],
+        "supported_os": ["Windows 10 Pro"],
+        "official_site": null,
+        "download_url": null,
+        "repository_path": "\\\\srv-arquivos\\Programas\\01_Campo\\SeaClear_II\\Arquivado\\SeaClearII_legado.zip",
+        "installer_filename": "SeaClearII_legado.zip",
+        "requires_license": false,
+        "dependencies": [
+            "Pacote de cartas homologadas"
+        ],
+        "installation_steps": [
+            "Instalar apenas em cenários legados aprovados.",
+            "Extrair pacote homologado.",
+            "Aplicar diretório de cartas suportado."
+        ],
+        "configuration_steps": [
+            "Configurar diretório de cartas.",
+            "Ajustar idioma e tela.",
+            "Validar navegação básica."
+        ],
+        "validation_steps": [
+            "Abrir aplicação.",
+            "Carregar carta de teste.",
+            "Confirmar modo operacional."
+        ],
+        "troubleshooting": [
+            {
+                "symptom": "Aplicação não abre em versão recente do Windows.",
+                "cause": "Compatibilidade limitada do software legado.",
+                "action": "Executar em estação homologada para legado.",
+                "escalation": "Escalar para Coordenação de Campo."
+            }
+        ],
+        "versions": [
+            {"version": "1.0 legado", "validated_on": "2024-11-22", "status": "Obsoleto controlado"}
+        ],
+        "related_documents": [
+            "Matriz de softwares legados de campo"
+        ]
+    },
+    {
+        "slug": "metset",
+        "name": "MetSet",
+        "category": "Programas de Campo",
+        "owner": "Instrumentação",
+        "owner_area": "Operações",
+        "manufacturer": "Fornecedor homologado",
+        "purpose": "Ferramenta voltada à configuração e leitura de conjuntos operacionais de campo.",
+        "summary": "Aplicação específica de campo com dependência de parâmetros e validação prática.",
+        "audience": "Instrumentação e técnicos de campo",
+        "criticality": "Média",
+        "status": "Homologado",
+        "documentation_status": "Publicado",
+        "review_window": "Dentro do prazo",
+        "homologated_version": "5.3.2",
+        "previous_versions": ["5.1.0"],
+        "supported_os": ["Windows 10 Pro"],
+        "official_site": null,
+        "download_url": null,
+        "repository_path": "\\\\srv-arquivos\\Programas\\01_Campo\\MetSet\\Instalador_Homologado\\MetSet_v5.3.2_x64_homologado.exe",
+        "installer_filename": "MetSet_v5.3.2_x64_homologado.exe",
+        "requires_license": false,
+        "dependencies": [
+            "Driver de comunicação",
+            "Perfil operacional liberado"
+        ],
+        "installation_steps": [
+            "Executar instalador homologado.",
+            "Aplicar dependências de comunicação.",
+            "Concluir instalação padrão."
+        ],
+        "configuration_steps": [
+            "Definir parâmetros de coleta.",
+            "Configurar diretório de armazenamento.",
+            "Validar perfil operacional."
+        ],
+        "validation_steps": [
+            "Abrir sistema.",
+            "Executar teste de comunicação.",
+            "Confirmar exportação de amostra."
+        ],
+        "troubleshooting": [
+            {
+                "symptom": "Perfil não aplica após reinício.",
+                "cause": "Permissão insuficiente no diretório ou configuração inválida.",
+                "action": "Reaplicar perfil com permissão administrativa.",
+                "escalation": "Escalar para Instrumentação."
+            }
+        ],
+        "versions": [
+            {"version": "5.3.2", "validated_on": "2026-02-21", "status": "Homologado"},
+            {"version": "5.1.0", "validated_on": "2025-05-18", "status": "Rollback"}
+        ],
+        "related_documents": [
+            "Checklist de configuração MetSet",
+            "Runbook de falha de perfil"
+        ]
+    },
+    {
+        "slug": "seatermv2",
+        "name": "SeaTermV2",
+        "category": "Programas de Campo",
+        "owner": "Coordenação de Campo",
+        "owner_area": "Operações",
+        "manufacturer": "Fornecedor homologado",
+        "purpose": "Ferramenta de terminal e configuração utilizada em equipamentos específicos de campo.",
+        "summary": "Aplicação operacional ligada à comunicação e parametrização em ambiente de campo.",
+        "audience": "Técnicos de campo",
+        "criticality": "Alta",
+        "status": "Homologado",
+        "documentation_status": "Publicado",
+        "review_window": "Vence em 15 dias",
+        "homologated_version": "2.4.7",
+        "previous_versions": ["2.3.9"],
+        "supported_os": ["Windows 10 Pro"],
+        "official_site": null,
+        "download_url": null,
+        "repository_path": "\\\\srv-arquivos\\Programas\\01_Campo\\SeaTermV2\\Instalador_Homologado\\SeaTermV2_v2.4.7_x64_homologado.exe",
+        "installer_filename": "SeaTermV2_v2.4.7_x64_homologado.exe",
+        "requires_license": false,
+        "dependencies": [
+            "Conversor serial homologado",
+            "Perfil operacional"
+        ],
+        "installation_steps": [
+            "Executar instalador homologado.",
+            "Validar presença do driver serial.",
+            "Concluir instalação com parâmetros padrão."
+        ],
+        "configuration_steps": [
+            "Selecionar porta e parâmetros do equipamento.",
+            "Salvar perfil padrão.",
+            "Executar teste de comunicação."
+        ],
+        "validation_steps": [
+            "Abrir aplicação.",
+            "Estabelecer sessão com equipamento de teste.",
+            "Confirmar resposta operacional."
+        ],
+        "troubleshooting": [
+            {
+                "symptom": "Terminal abre sem resposta do equipamento.",
+                "cause": "Parâmetros seriais incorretos ou cabo inadequado.",
+                "action": "Revisar baud rate, porta e conversor utilizado.",
+                "escalation": "Escalar para suporte de campo."
+            }
+        ],
+        "versions": [
+            {"version": "2.4.7", "validated_on": "2026-03-08", "status": "Homologado"},
+            {"version": "2.3.9", "validated_on": "2025-08-27", "status": "Rollback"}
+        ],
+        "related_documents": [
+            "Runbook de comunicação SeaTermV2",
+            "Checklist de software de campo"
+        ]
+    }
+]

@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="detail-hero">
+    <div>
+        <p class="eyebrow">{{ software.category }}</p>
+        <h1>{{ software.name }}</h1>
+        <p class="detail-summary">{{ software.purpose }}</p>
+
+        <div class="detail-actions">
+            <a class="button button-secondary" href="{{ url_for('index') }}#catalogo">Voltar ao catálogo</a>
+            {% if software.official_site %}
+            <a class="button button-primary" href="{{ software.official_site }}" target="_blank" rel="noreferrer">Site oficial</a>
+            {% endif %}
+            {% if software.download_url %}
+            <a class="button button-secondary" href="{{ software.download_url }}" target="_blank" rel="noreferrer">Download de referência</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="detail-highlights">
+        <div>
+            <span>Status</span>
+            <strong class="status-chip status-{{ software.status_class }}">{{ software.status }}</strong>
+        </div>
+        <div>
+            <span>Criticidade</span>
+            <strong class="criticality-chip criticality-{{ software.criticality_class }}">{{ software.criticality }}</strong>
+        </div>
+        <div>
+            <span>Versão homologada</span>
+            <strong>{{ software.homologated_version }}</strong>
+        </div>
+        <div>
+            <span>Review</span>
+            <strong>{{ software.review_window }}</strong>
+        </div>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="detail-grid">
+        <article class="detail-card">
+            <p class="eyebrow">Ficha Técnica</p>
+            <dl class="detail-list">
+                <div>
+                    <dt>Fabricante</dt>
+                    <dd>{{ software.manufacturer }}</dd>
+                </div>
+                <div>
+                    <dt>Público-alvo</dt>
+                    <dd>{{ software.audience }}</dd>
+                </div>
+                <div>
+                    <dt>Owner</dt>
+                    <dd>{{ software.owner }}</dd>
+                </div>
+                <div>
+                    <dt>Área</dt>
+                    <dd>{{ software.owner_area }}</dd>
+                </div>
+                <div>
+                    <dt>Sistemas compatíveis</dt>
+                    <dd>{{ software.supported_os|join(", ") }}</dd>
+                </div>
+                <div>
+                    <dt>Licença</dt>
+                    <dd>{{ "Obrigatória" if software.requires_license else "Não aplicável" }}</dd>
+                </div>
+                <div>
+                    <dt>Repositório interno</dt>
+                    <dd class="path">{{ software.repository_path }}</dd>
+                </div>
+                <div>
+                    <dt>Arquivo de versões</dt>
+                    <dd class="path">{{ software.archive_path }}</dd>
+                </div>
+                <div>
+                    <dt>Fonte oficial</dt>
+                    <dd>{{ software.official_site or "Distribuição controlada internamente" }}</dd>
+                </div>
+                <div>
+                    <dt>Instalador</dt>
+                    <dd>{{ software.installer_filename }}</dd>
+                </div>
+            </dl>
+        </article>
+
+        <article class="detail-card">
+            <p class="eyebrow">Documentos do Software</p>
+            <div class="module-list">
+                {% for document in software.document_modules %}
+                <article class="module-item">
+                    <div>
+                        <strong>{{ document.title }}</strong>
+                        <p>{{ document.description }}</p>
+                    </div>
+                    <span>{{ document.status }}</span>
+                </article>
+                {% endfor %}
+            </div>
+
+            <p class="eyebrow subheading">Dependências</p>
+            <ul class="detail-bullets">
+                {% for dependency in software.dependencies %}
+                <li>{{ dependency }}</li>
+                {% endfor %}
+            </ul>
+
+            <p class="eyebrow subheading">Documentos relacionados</p>
+            <ul class="detail-bullets">
+                {% for document in software.related_documents %}
+                <li>{{ document }}</li>
+                {% endfor %}
+            </ul>
+
+            <div class="security-inline-note">
+                <strong>Seguranca documental</strong>
+                <p>
+                    Registrar acesso, perfil, owner e processo de solicitacao. Senhas, tokens e segredos
+                    devem ficar fora da documentacao e apenas referenciados por fonte segura.
+                </p>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Atualização</p>
+            <h2>Busca de nova versão, download e arquivamento</h2>
+        </div>
+        <p>Fluxo pensado para localizar atualização, preservar a versão anterior e manter rastreabilidade da homologação.</p>
+    </div>
+
+    <div class="detail-grid">
+        <article class="detail-card">
+            <h3>Política de atualização</h3>
+            <dl class="detail-list">
+                <div>
+                    <dt>Método</dt>
+                    <dd>{{ software.update_method }}</dd>
+                </div>
+                <div>
+                    <dt>Site do desenvolvedor</dt>
+                    <dd>{{ software.official_site or "Sob validação contratual/interna" }}</dd>
+                </div>
+                <div>
+                    <dt>Download de referência</dt>
+                    <dd>{{ software.download_url or "Realizado a partir de fonte controlada" }}</dd>
+                </div>
+                <div>
+                    <dt>Pasta atual</dt>
+                    <dd class="path">{{ software.repository_path }}</dd>
+                </div>
+                <div>
+                    <dt>Pasta de arquivo</dt>
+                    <dd class="path">{{ software.archive_path }}</dd>
+                </div>
+            </dl>
+        </article>
+
+        <article class="detail-card">
+            <h3>Fluxo recomendado</h3>
+            <ol class="detail-steps">
+                {% for step in software.update_steps %}
+                <li>{{ step }}</li>
+                {% endfor %}
+            </ol>
+        </article>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Procedimento</p>
+            <h2>Instalação, configuração e validação</h2>
+        </div>
+        <p>Passos organizados para manter consistência entre implantação, suporte e troubleshooting.</p>
+    </div>
+
+    <div class="procedure-grid">
+        <article class="detail-card">
+            <h3>Instalação</h3>
+            <ol class="detail-steps">
+                {% for step in software.installation_steps %}
+                <li>{{ step }}</li>
+                {% endfor %}
+            </ol>
+        </article>
+
+        <article class="detail-card">
+            <h3>Configuração inicial</h3>
+            <ol class="detail-steps">
+                {% for step in software.configuration_steps %}
+                <li>{{ step }}</li>
+                {% endfor %}
+            </ol>
+        </article>
+
+        <article class="detail-card">
+            <h3>Validação pós-implantação</h3>
+            <ol class="detail-steps">
+                {% for step in software.validation_steps %}
+                <li>{{ step }}</li>
+                {% endfor %}
+            </ol>
+        </article>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Troubleshooting</p>
+            <h2>Sintomas, causa provável e escalonamento</h2>
+        </div>
+        <p>Estrutura pensada para reutilização operacional em runbooks e base de conhecimento.</p>
+    </div>
+
+    <div class="issue-grid">
+        {% for issue in software.troubleshooting %}
+        <article class="issue-card">
+            <h3>{{ issue.symptom }}</h3>
+            <p><strong>Causa provável:</strong> {{ issue.cause }}</p>
+            <p><strong>Ação:</strong> {{ issue.action }}</p>
+            <p><strong>Escalonamento:</strong> {{ issue.escalation }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Histórico</p>
+            <h2>Linha de versões homologadas e retidas</h2>
+        </div>
+        <p>Controle de versões para rollback, retenção e rastreabilidade de validação.</p>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Versão</th>
+                    <th>Data de validação</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for version in software.versions %}
+                <tr>
+                    <td>{{ version.version }}</td>
+                    <td>{{ version.validated_on }}</td>
+                    <td>{{ version.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

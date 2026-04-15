@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title or "Controle de Documentação de TI" }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="{{ url_for('index') }}">
+                <span class="brand-mark">TI</span>
+                <div>
+                    <strong>Controle de Documentação</strong>
+                    <small>Catálogo técnico, governança e operação</small>
+                </div>
+            </a>
+
+            <nav class="sidebar-nav" aria-label="Navegação principal">
+                <a href="{{ url_for('index') }}">Visão Geral</a>
+                <a href="{{ url_for('index') }}#catalogo">Catálogo</a>
+                <a href="{{ url_for('index') }}#padrao">Padrão</a>
+                <a href="{{ url_for('index') }}#governanca">Governança</a>
+                <a href="{{ url_for('admin') }}">Painel Admin</a>
+                <a href="{{ url_for('api_catalog') }}">API do Catálogo</a>
+            </nav>
+
+            <div class="sidebar-card">
+                <p class="sidebar-label">Direção do projeto</p>
+                <h2>Repositório técnico de softwares, instaladores e procedimentos.</h2>
+                <p>
+                    A plataforma foi desenhada para apoiar catálogo, homologação, troubleshooting,
+                    revisão documental e futura convergência com Confluence.
+                </p>
+            </div>
+        </aside>
+
+        <div class="main-panel">
+            <header class="topbar">
+                <div>
+                    <p class="topbar-eyebrow">Portal interno</p>
+                    <strong>{{ header_title or "Base técnica de TI" }}</strong>
+                </div>
+                <div class="topbar-links">
+                    <a href="{{ url_for('index') }}">Home</a>
+                    <a href="{{ url_for('admin') }}">Governança</a>
+                </div>
+            </header>
+
+            <main class="content-panel">
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

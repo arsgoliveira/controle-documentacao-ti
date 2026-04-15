@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Documentação — TI</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="layout">
+
+  <!-- ─── Sidebar ─────────────────────────────────── -->
+  <nav class="sidebar">
+    <div class="logo">
+      <div class="logo-mark">
+        <div class="logo-icon">TI</div>
+        <div>
+          <div class="logo-name">Controle de Documentação</div>
+          <div class="logo-sub">Tecnologia da Informação</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <div class="nav-section">Principal</div>
+      <div class="nav-item active" data-label="Dashboard" onclick="setPage('dashboard',this)">
+        <div class="nav-dot"></div>Dashboard
+      </div>
+      <div class="nav-item c-green" data-label="Catálogo de Softwares" onclick="setPage('softwares',this)">
+        <div class="nav-dot"></div>Catálogo de Softwares
+      </div>
+      <div class="nav-item" data-label="Procedimentos" onclick="setPage('docs',this)">
+        <div class="nav-dot"></div>Procedimentos
+      </div>
+
+      <div class="nav-section">Softwares por Categoria</div>
+      <div class="nav-item" data-label="Programas de Campo" onclick="setPage('campo',this)">
+        <div class="nav-dot"></div>Campo
+      </div>
+      <div class="nav-item" data-label="Dev / Dados" onclick="setPage('dados',this)">
+        <div class="nav-dot"></div>Dev / Dados
+      </div>
+      <div class="nav-item" data-label="Acesso Remoto" onclick="setPage('acesso',this)">
+        <div class="nav-dot"></div>Acesso Remoto
+      </div>
+      <div class="nav-item" data-label="Gerais" onclick="setPage('gerais',this)">
+        <div class="nav-dot"></div>Gerais
+      </div>
+
+      <div class="nav-section">Documentação Operacional</div>
+      <div class="nav-item" data-label="Processos" onclick="setPage('processos',this)">
+        <div class="nav-dot"></div>Processos
+      </div>
+      <div class="nav-item" data-label="Instalações" onclick="setPage('instalacoes',this)">
+        <div class="nav-dot"></div>Instalações
+      </div>
+
+      <div class="nav-section">Governança</div>
+      <div class="nav-item c-amber" data-label="Revisões Pendentes" onclick="setPage('revisoes',this)">
+        <div class="nav-dot"></div>Revisões Pendentes
+        <span class="nav-badge">3</span>
+      </div>
+      <div class="nav-item" data-label="Inventário" onclick="setPage('inventario',this)">
+        <div class="nav-dot"></div>Inventário
+      </div>
+      <div class="nav-item" data-label="Auditoria" onclick="setPage('auditoria',this)">
+        <div class="nav-dot"></div>Auditoria
+      </div>
+      <div class="nav-item c-red" data-label="Sem Responsável" onclick="setPage('sem-owner',this)">
+        <div class="nav-dot"></div>Sem Responsável
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── Main ─────────────────────────────────────── -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="page-title">Dashboard</div>
+      <div class="search-wrap">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="6.5" cy="6.5" r="4.5"/>
+          <path d="M10.5 10.5l3 3"/>
+        </svg>
+        <input type="text" id="search-input" placeholder="Buscar software, procedimento...">
+      </div>
+      <span class="badge badge-green"><span class="badge-dot"></span>Sistema Ativo</span>
+    </div>
+
+    <div class="content" id="content">
+      <div class="empty" style="padding-top:100px">
+        <div class="empty-msg">Carregando...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Modal ──────────────────────────────────────── -->
+<div class="overlay" id="modal">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

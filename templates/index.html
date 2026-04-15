@@ -1,0 +1,306 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-card">
+    <div class="hero-copy">
+        <p class="eyebrow">Controle de Documentação de Tecnologia da Informação</p>
+        <h1>Um catálogo técnico com governança, contexto operacional e padrão documental real.</h1>
+        <p class="hero-text">
+            A plataforma organiza softwares, instaladores, documentação de instalação, troubleshooting,
+            responsáveis e ciclos de revisão em uma única experiência voltada para times técnicos.
+        </p>
+
+        <div class="hero-actions">
+            <a class="button button-primary" href="#catalogo">Explorar softwares</a>
+            <a class="button button-secondary" href="{{ url_for('admin') }}">Abrir governança</a>
+        </div>
+
+        <div class="hero-strip">
+            <span>Catálogo por categoria</span>
+            <span>Versões homologadas</span>
+            <span>Review queue</span>
+            <span>Base pronta para Confluence</span>
+        </div>
+    </div>
+
+    <div class="hero-panel">
+        <p class="panel-label">Leitura rápida</p>
+        <div class="hero-panel-block">
+            <span>Escopo</span>
+            <strong>Softwares de campo, suporte, dados e utilitários corporativos</strong>
+        </div>
+        <div class="hero-panel-block">
+            <span>Camadas</span>
+            <strong>Catálogo, procedimento, inventário, troubleshooting e governança</strong>
+        </div>
+        <div class="hero-panel-block">
+            <span>Evolução</span>
+            <strong>Base preparada para automação, inventário Python e integração com Confluence</strong>
+        </div>
+    </div>
+</section>
+
+<section class="section-block" id="dashboard">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Dashboard</p>
+            <h2>Pulso operacional da base técnica</h2>
+        </div>
+        <p>Indicadores iniciais para enxergar homologação, documentação publicada e risco de revisão.</p>
+    </div>
+
+    <div class="metric-grid">
+        {% for metric in dashboard_metrics %}
+        <article class="metric-card">
+            <span>{{ metric.label }}</span>
+            <strong>{{ metric.value }}</strong>
+            <p>{{ metric.detail }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Estado Atual</p>
+            <h2>Como a documentação aparece hoje no Confluence</h2>
+        </div>
+        <p>A captura mostra uma base útil, mas ainda concentrada em árvore lateral e páginas de instalação isoladas.</p>
+    </div>
+
+    <div class="current-state-grid">
+        <article class="tree-card">
+            <h3>Leitura da árvore atual</h3>
+            {% for section in current_confluence_tree %}
+            <div class="tree-block">
+                <strong>{{ section.section }}</strong>
+                {% for group in section.groups %}
+                <div class="tree-group">
+                    <span>{{ group.name }}</span>
+                    <ul class="tree-list">
+                        {% for item in group.items %}
+                        <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </article>
+
+        <article class="detail-card">
+            <h3>Diagnóstico imediato</h3>
+            <ul class="detail-bullets">
+                {% for item in current_confluence_diagnosis %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </article>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Domínios</p>
+            <h2>Organização por categoria operacional</h2>
+        </div>
+        <p>Separação do catálogo por contexto de uso, ownership e criticidade.</p>
+    </div>
+
+    <div class="domain-grid">
+        {% for category in category_overview %}
+        <article class="domain-card">
+            <p>{{ category.name }}</p>
+            <strong>{{ category.count }} softwares</strong>
+            <span>{{ category.owners }}</span>
+            <small>{{ category.critical }} de alta criticidade</small>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Seguranca Documental</p>
+            <h2>Credenciais e segredos nao devem viver na wiki</h2>
+        </div>
+        <p>O portal passa a separar documentacao tecnica de informacao sensivel, mantendo rastreabilidade sem expor segredos.</p>
+    </div>
+
+    <div class="admin-grid">
+        {% for item in security_guardrails %}
+        <article class="detail-card security-card">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-block" id="catalogo">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Catálogo Técnico</p>
+            <h2>Consulta rápida por categoria, fornecedor e contexto</h2>
+        </div>
+        <p>Busca voltada ao dia a dia operacional, com acesso rápido à ficha técnica de cada software.</p>
+    </div>
+
+    <div class="catalog-toolbar">
+        <label class="search-field" for="software-search">
+            <span>Buscar software</span>
+            <input id="software-search" type="search" placeholder="Ex.: PC400, DBeaver, campo, Onset...">
+        </label>
+
+        <div class="filter-group" aria-label="Filtro por categoria">
+            <button type="button" class="filter-pill is-active" data-filter="Todos">Todos</button>
+            {% for category in software_categories %}
+            <button type="button" class="filter-pill" data-filter="{{ category }}">{{ category }}</button>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="results-bar">
+        <p><strong id="software-count">{{ software_catalog|length }}</strong> softwares visíveis</p>
+    </div>
+
+    <div class="catalog-grid" id="software-grid">
+        {% for software in software_catalog %}
+        <article
+            class="software-card"
+            data-name="{{ software.name|lower }}"
+            data-category="{{ software.category }}"
+            data-summary="{{ software.summary|lower }}"
+            data-owner="{{ software.owner|lower }}"
+            data-manufacturer="{{ software.manufacturer|lower }}"
+            data-status="{{ software.status|lower }}"
+        >
+            <div class="software-card-top">
+                <span class="status-chip status-{{ software.status_class }}">{{ software.status }}</span>
+                <span class="criticality-chip criticality-{{ software.criticality_class }}">{{ software.criticality }}</span>
+            </div>
+
+            <div class="software-heading">
+                <h3>{{ software.name }}</h3>
+                <small>{{ software.category }}</small>
+            </div>
+
+            <p>{{ software.summary }}</p>
+
+            <dl class="software-meta">
+                <div>
+                    <dt>Versão homologada</dt>
+                    <dd>{{ software.homologated_version }}</dd>
+                </div>
+                <div>
+                    <dt>Área dona</dt>
+                    <dd>{{ software.owner_area }}</dd>
+                </div>
+                <div>
+                    <dt>Owner</dt>
+                    <dd>{{ software.owner }}</dd>
+                </div>
+                <div>
+                    <dt>Review</dt>
+                    <dd>{{ software.review_window }}</dd>
+                </div>
+            </dl>
+
+            <div class="software-footer">
+                <span>{{ software.manufacturer }}</span>
+                <a href="{{ url_for('software_detail', slug=software.slug) }}">Abrir ficha técnica</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+
+    <div class="empty-state" id="software-empty-state" hidden>
+        Nenhum software encontrado para o filtro atual.
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Migração Recomendada</p>
+            <h2>Como sair da árvore atual para o modelo alvo</h2>
+        </div>
+        <p>O portal passa a funcionar como camada de organização sobre a documentação existente e futura.</p>
+    </div>
+
+    <div class="migration-grid">
+        {% for item in migration_guidelines %}
+        <article class="migration-card">
+            <span>Atual</span>
+            <h3>{{ item.current }}</h3>
+            <small>Alvo: {{ item.target }}</small>
+            <p>{{ item.benefit }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-block" id="padrao">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Padrão Documental</p>
+            <h2>Estrutura mínima para cada software e procedimento</h2>
+        </div>
+        <p>Base editorial pensada para instalação, configuração, auditoria e troubleshooting.</p>
+    </div>
+
+    <div class="standard-grid">
+        {% for item in document_standard %}
+        <article class="standard-card">
+            <span>{{ "%02d"|format(loop.index) }}</span>
+            <h3>{{ item }}</h3>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-block" id="governanca">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Governança</p>
+            <h2>Fila de revisão e rituais administrativos</h2>
+        </div>
+        <p>Visão de priorização para manter a base documental utilizável, confiável e auditável.</p>
+    </div>
+
+    <div class="governance-grid">
+        <div class="review-card">
+            <div class="review-card-head">
+                <h3>Próximas revisões</h3>
+                <a href="{{ url_for('admin') }}">Ver painel completo</a>
+            </div>
+
+            <div class="review-list">
+                {% for item in review_queue %}
+                <a class="review-row" href="{{ url_for('software_detail', slug=item.slug) }}">
+                    <div>
+                        <strong>{{ item.name }}</strong>
+                        <span>{{ item.category }} • {{ item.owner }}</span>
+                    </div>
+                    <span class="review-tag">{{ item.review_window }}</span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="playbook-column">
+            {% for action in admin_playbook %}
+            <article class="playbook-card">
+                <span>{{ action.cadence }}</span>
+                <h3>{{ action.title }}</h3>
+                <p>{{ action.description }}</p>
+                <strong>{{ action.owner }}</strong>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

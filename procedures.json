@@ -1,0 +1,575 @@
+[
+  {
+    "id": 1,
+    "slug": "formatacao-computadores",
+    "titulo": "Formatação de Computadores",
+    "categoria": "processos",
+    "catLabel": "Processos",
+    "status": "publicado",
+    "criticidade": "Alta",
+    "owner": "Evandro da Silva",
+    "ultima_revisao": "2025-07-07",
+    "revisao_dias": 180,
+    "objetivo": "Descrever o procedimento padrão de formatação e configuração dos computadores da empresa, integrados ao domínio SGS, assegurando a correta inserção do equipamento no ambiente corporativo.",
+    "escopo": "Aplicável a todos os computadores novos ou reinstalados que serão disponibilizados a colaboradores.",
+    "prerequisitos": [
+      "Hash do computador gerado e enviado antes de iniciar",
+      "Pendrive de instalação do Windows preparado pela TI",
+      "Licença Windows disponível",
+      "Acesso às credenciais de domínio SGS"
+    ],
+    "atencao": "A geração e envio da hash do computador é obrigatória antes da instalação do sistema. Sem esta etapa, a formatação não prosseguirá corretamente.",
+    "etapas": [
+      {
+        "ordem": 1,
+        "titulo": "Geração e Envio da Hash do Computador",
+        "link": "geracao-hash",
+        "descricao": "Executar procedimento de geração de hash antes de qualquer formatação."
+      },
+      {
+        "ordem": 2,
+        "titulo": "Configuração Inicial na BIOS",
+        "passos": [
+          "Conectar o pendrive de instalação do Windows na máquina",
+          "Reiniciar e pressionar F2 durante o boot para acessar a BIOS",
+          "Configurar boot order: 1º USB, 2º HD/SSD",
+          "Desativar Secure Boot se necessário",
+          "Salvar e reiniciar com F10"
+        ]
+      },
+      {
+        "ordem": 3,
+        "titulo": "Instalação do Windows",
+        "passos": [
+          "Selecionar idioma Português (Brasil) e layout de teclado",
+          "Clicar em Instalar agora",
+          "Inserir chave de produto ou Não tenho chave (ativação posterior)",
+          "Selecionar versão Windows 10/11 Pro",
+          "Escolher Personalizada — Instalar somente o Windows",
+          "Formatar partição existente e instalar na partição limpa",
+          "Aguardar conclusão e reinicialização automática"
+        ]
+      },
+      {
+        "ordem": 4,
+        "titulo": "Configuração Pós-Instalação",
+        "passos": [
+          "Criar conta local temporária durante OOBE (não usar conta Microsoft)",
+          "Instalar drivers via Windows Update ou pasta /Drivers/ do servidor",
+          "Instalar softwares padrão corporativos (Office 365, AnyDesk, VPN)",
+          "Ingressar no domínio SGS: Configurações > Sistema > Sobre > Domínio",
+          "Reiniciar e fazer login com credenciais de domínio",
+          "Executar Windows Update completo",
+          "Validar acesso aos recursos de rede"
+        ]
+      },
+      {
+        "ordem": 5,
+        "titulo": "Validação Final",
+        "passos": [
+          "Confirmar ingresso no domínio SGS",
+          "Validar login com credenciais corporativas",
+          "Confirmar acesso a \\\\servidor\\ (recursos de rede)",
+          "Verificar ativação do Windows: Configurações > Sistema > Ativação",
+          "Confirmar instalação dos softwares padrão",
+          "Registrar máquina na base de ativos de TI"
+        ]
+      }
+    ],
+    "escalonamento": "Em caso de falha não resolvida pelos passos acima, acionar TI - Infraestrutura via chamado no sistema.",
+    "tags": ["formatação", "windows", "domínio", "sgs", "computador"]
+  },
+  {
+    "id": 2,
+    "slug": "entrega-computadores",
+    "titulo": "Entrega de Computadores",
+    "categoria": "processos",
+    "catLabel": "Processos",
+    "status": "publicado",
+    "criticidade": "Média",
+    "owner": "Evandro da Silva",
+    "ultima_revisao": "2025-07-07",
+    "revisao_dias": 180,
+    "objetivo": "Definir o procedimento para entrega formal de computadores a colaboradores, garantindo o registro correto do ativo e a ciência do usuário.",
+    "escopo": "Aplicável a toda entrega de equipamento de TI a colaboradores novos ou em troca de equipamento.",
+    "prerequisitos": [
+      "Computador formatado e configurado conforme procedimento de Formatação",
+      "Softwares padrão instalados",
+      "Registro na base de ativos de TI atualizado",
+      "Termo de responsabilidade impresso"
+    ],
+    "etapas": [
+      {
+        "ordem": 1,
+        "titulo": "Preparação do Equipamento",
+        "passos": [
+          "Verificar formatação e configuração concluídas",
+          "Confirmar softwares instalados conforme perfil do colaborador",
+          "Limpar fisicamente o equipamento",
+          "Registrar número de série e patrimônio no sistema"
+        ]
+      },
+      {
+        "ordem": 2,
+        "titulo": "Entrega ao Colaborador",
+        "passos": [
+          "Apresentar equipamento ao colaborador",
+          "Orientar sobre uso correto e políticas de TI",
+          "Demonstrar acesso ao domínio e recursos de rede",
+          "Coletar assinatura no Termo de Responsabilidade",
+          "Registrar data de entrega e colaborador no sistema de ativos"
+        ]
+      },
+      {
+        "ordem": 3,
+        "titulo": "Registro Final",
+        "passos": [
+          "Atualizar base de ativos com nome do colaborador responsável",
+          "Arquivar Termo de Responsabilidade assinado",
+          "Fechar chamado de solicitação de equipamento"
+        ]
+      }
+    ],
+    "tags": ["entrega", "ativo", "colaborador", "equipamento"]
+  },
+  {
+    "id": 3,
+    "slug": "atribuicao-equipamentos",
+    "titulo": "Atribuição de Equipamentos",
+    "categoria": "processos",
+    "catLabel": "Processos",
+    "status": "publicado",
+    "criticidade": "Média",
+    "owner": "Evandro da Silva",
+    "ultima_revisao": "2025-07-07",
+    "revisao_dias": 180,
+    "objetivo": "Registrar e controlar a atribuição formal de equipamentos de TI a colaboradores, garantindo rastreabilidade e responsabilidade sobre cada ativo.",
+    "escopo": "Aplicável a computadores, notebooks, monitores, periféricos e demais ativos de TI atribuídos a colaboradores.",
+    "prerequisitos": [
+      "Equipamento registrado na base de ativos de TI",
+      "Colaborador com matrícula ativa no RH",
+      "Autorização do gestor direto"
+    ],
+    "etapas": [
+      {
+        "ordem": 1,
+        "titulo": "Verificação de Disponibilidade",
+        "passos": [
+          "Consultar base de ativos para identificar equipamentos disponíveis",
+          "Confirmar especificação adequada ao perfil da vaga",
+          "Reservar o ativo no sistema"
+        ]
+      },
+      {
+        "ordem": 2,
+        "titulo": "Atribuição no Sistema",
+        "passos": [
+          "Acessar sistema de gestão de ativos de TI",
+          "Localizar o ativo pelo número de série ou patrimônio",
+          "Atribuir ao colaborador com data de início e gestor responsável",
+          "Gerar Termo de Atribuição"
+        ]
+      },
+      {
+        "ordem": 3,
+        "titulo": "Formalização",
+        "passos": [
+          "Coletar assinatura do colaborador no Termo de Atribuição",
+          "Arquivar documento no prontuário do colaborador",
+          "Confirmar atribuição no sistema de ativos"
+        ]
+      }
+    ],
+    "tags": ["atribuição", "ativo", "equipamento", "controle"]
+  },
+  {
+    "id": 4,
+    "slug": "onboarding",
+    "titulo": "Onboarding de Colaboradores",
+    "categoria": "processos",
+    "catLabel": "Processos",
+    "status": "publicado",
+    "criticidade": "Alta",
+    "owner": "Evandro da Silva",
+    "ultima_revisao": "2025-07-07",
+    "revisao_dias": 180,
+    "objetivo": "Garantir que novos colaboradores tenham todos os acessos, equipamentos e configurações necessários para iniciar suas atividades no primeiro dia de trabalho.",
+    "escopo": "Aplicável a todos os novos colaboradores da empresa.",
+    "prerequisitos": [
+      "Solicitação de onboarding recebida do RH com ao menos 3 dias de antecedência",
+      "Cargo e departamento definidos",
+      "Gestor direto identificado"
+    ],
+    "etapas": [
+      {
+        "ordem": 1,
+        "titulo": "Criação de Conta no Domínio",
+        "passos": [
+          "Criar conta de usuário no Active Directory (AD)",
+          "Definir senha inicial conforme política de senhas",
+          "Associar ao grupo correto conforme departamento",
+          "Configurar permissões de pasta de rede conforme perfil"
+        ]
+      },
+      {
+        "ordem": 2,
+        "titulo": "Configuração do E-mail Corporativo",
+        "passos": [
+          "Criar caixa de e-mail no Microsoft 365",
+          "Atribuir licença Office 365 ao usuário",
+          "Configurar grupos e listas de distribuição",
+          "Enviar credenciais ao colaborador via canal seguro"
+        ]
+      },
+      {
+        "ordem": 3,
+        "titulo": "Preparação do Equipamento",
+        "passos": [
+          "Formatar e configurar computador conforme procedimento de Formatação",
+          "Instalar softwares conforme perfil do cargo",
+          "Configurar impressoras e periféricos necessários",
+          "Ingressar no domínio SGS"
+        ]
+      },
+      {
+        "ordem": 4,
+        "titulo": "Acessos e Sistemas",
+        "passos": [
+          "Solicitar acesso aos sistemas conforme perfil (View, ERP, etc.)",
+          "Configurar VPN se colaborador trabalha remotamente",
+          "Configurar autenticação multifator (MFA) se aplicável",
+          "Testar todos os acessos com o colaborador"
+        ]
+      },
+      {
+        "ordem": 5,
+        "titulo": "Orientação e Finalização",
+        "passos": [
+          "Entregar equipamento com Termo de Responsabilidade",
+          "Orientar sobre políticas de uso de TI",
+          "Registrar acessos concedidos na base de controle de acessos",
+          "Fechar checklist de onboarding"
+        ]
+      }
+    ],
+    "tags": ["onboarding", "novo colaborador", "acesso", "ad", "office365"]
+  },
+  {
+    "id": 5,
+    "slug": "offboarding",
+    "titulo": "Offboarding de Colaboradores",
+    "categoria": "processos",
+    "catLabel": "Processos",
+    "status": "publicado",
+    "criticidade": "Alta",
+    "owner": "Evandro da Silva",
+    "ultima_revisao": "2025-07-07",
+    "revisao_dias": 180,
+    "objetivo": "Garantir a revogação segura de todos os acessos e a devolução dos equipamentos de colaboradores desligados, eliminando riscos de segurança.",
+    "escopo": "Aplicável a todos os desligamentos, independente da modalidade.",
+    "prerequisitos": [
+      "Notificação de desligamento recebida do RH",
+      "Data de desligamento definida"
+    ],
+    "atencao": "Todos os acessos devem ser revogados no mesmo dia do desligamento, preferencialmente antes do horário de saída do colaborador.",
+    "etapas": [
+      {
+        "ordem": 1,
+        "titulo": "Revogação de Acessos",
+        "passos": [
+          "Desabilitar conta no Active Directory",
+          "Revogar licença Microsoft 365",
+          "Remover de grupos e listas de distribuição",
+          "Revogar acesso a sistemas corporativos (View, ERP, etc.)",
+          "Desconectar sessões VPN ativas",
+          "Revogar acesso a buckets S3 e recursos cloud"
+        ]
+      },
+      {
+        "ordem": 2,
+        "titulo": "Backup de Dados",
+        "passos": [
+          "Realizar backup dos dados da máquina se necessário",
+          "Backup do e-mail conforme política de retenção",
+          "Transferir arquivos críticos para pasta do gestor ou departamento"
+        ]
+      },
+      {
+        "ordem": 3,
+        "titulo": "Devolução de Equipamentos",
+        "passos": [
+          "Recolher computador, notebook e periféricos",
+          "Registrar devolução no sistema de ativos",
+          "Inspecionar estado físico do equipamento",
+          "Coletar assinatura no Termo de Devolução"
+        ]
+      },
+      {
+        "ordem": 4,
+        "titulo": "Finalização",
+        "passos": [
+          "Atualizar base de ativos com status: Disponível",
+          "Arquivar documentação de offboarding",
+          "Confirmar revogação completa com checklist",
+          "Comunicar RH sobre conclusão do processo"
+        ]
+      }
+    ],
+    "tags": ["offboarding", "desligamento", "segurança", "acesso", "devolução"]
+  },
+  {
+    "id": 6,
+    "slug": "abertura-chamados",
+    "titulo": "Abertura de Chamados",
+    "categoria": "processos",
+    "catLabel": "Processos",
+    "status": "publicado",
+    "criticidade": "Média",
+    "owner": "Evandro da Silva",
+    "ultima_revisao": "2025-07-07",
+    "revisao_dias": 365,
+    "objetivo": "Orientar colaboradores e analistas sobre o processo correto de abertura, categorização e acompanhamento de chamados de TI.",
+    "escopo": "Aplicável a todos os tipos de solicitação e incidente de TI.",
+    "etapas": [
+      {
+        "ordem": 1,
+        "titulo": "Abertura pelo Usuário",
+        "passos": [
+          "Acessar o sistema de chamados (link fornecido pela TI)",
+          "Clicar em Novo Chamado",
+          "Selecionar categoria: Incidente, Solicitação ou Dúvida",
+          "Descrever o problema com o máximo de detalhes possíveis",
+          "Anexar prints ou arquivos de log se disponíveis",
+          "Confirmar abertura e anotar número do chamado"
+        ]
+      },
+      {
+        "ordem": 2,
+        "titulo": "Classificação pela TI",
+        "passos": [
+          "Analista recebe e classifica o chamado por prioridade",
+          "Atribui ao responsável técnico conforme categoria",
+          "Registra primeira análise no chamado"
+        ]
+      },
+      {
+        "ordem": 3,
+        "titulo": "Resolução e Fechamento",
+        "passos": [
+          "Analista executa atendimento e documenta solução",
+          "Usuário é notificado e confirma resolução",
+          "Chamado é fechado com causa raiz e solução documentadas"
+        ]
+      }
+    ],
+    "tags": ["chamado", "suporte", "helpdesk", "incidente", "solicitação"]
+  },
+  {
+    "id": 7,
+    "slug": "geracao-hash",
+    "titulo": "Geração de Hash do Computador",
+    "categoria": "processos",
+    "catLabel": "Processos",
+    "status": "publicado",
+    "criticidade": "Alta",
+    "owner": "Evandro da Silva",
+    "ultima_revisao": "2025-07-07",
+    "revisao_dias": 180,
+    "objetivo": "Gerar e registrar a hash de identificação do computador antes de qualquer formatação, garantindo rastreabilidade e controle de licenciamento.",
+    "atencao": "Este procedimento deve ser executado ANTES da formatação. A hash é obrigatória para o processo de instalação do Windows.",
+    "etapas": [
+      {
+        "ordem": 1,
+        "titulo": "Execução do Script de Hash",
+        "passos": [
+          "Iniciar computador via pendrive de pré-instalação ou WinPE",
+          "Abrir PowerShell como administrador",
+          "Executar o script de geração de hash fornecido pela TI",
+          "Aguardar geração do arquivo de hash",
+          "Copiar arquivo para pasta de rede ou enviar por e-mail para TI"
+        ]
+      },
+      {
+        "ordem": 2,
+        "titulo": "Registro e Validação",
+        "passos": [
+          "Confirmar recebimento do arquivo de hash pela TI",
+          "Registrar número de série do equipamento vinculado à hash",
+          "Aguardar confirmação para prosseguir com a formatação"
+        ]
+      }
+    ],
+    "tags": ["hash", "windows", "formatação", "autopilot", "licença"]
+  },
+  {
+    "id": 8,
+    "slug": "gerar-certificado-digital",
+    "titulo": "Gerar Certificado Digital",
+    "categoria": "processos",
+    "catLabel": "Processos",
+    "status": "publicado",
+    "criticidade": "Alta",
+    "owner": "Evandro da Silva",
+    "ultima_revisao": "2025-07-07",
+    "revisao_dias": 180,
+    "objetivo": "Descrever o processo de geração de certificado digital corporativo para autenticação e assinatura de documentos.",
+    "etapas": [
+      {
+        "ordem": 1,
+        "titulo": "Solicitação",
+        "passos": [
+          "Abrir chamado solicitando geração de certificado digital",
+          "Informar finalidade: autenticação, VPN, assinatura de documento",
+          "Aguardar aprovação do gestor e da TI"
+        ]
+      },
+      {
+        "ordem": 2,
+        "titulo": "Geração",
+        "passos": [
+          "TI acessa a Autoridade Certificadora (AC) corporativa",
+          "Gera o certificado conforme finalidade solicitada",
+          "Exporta em formato .pfx com senha temporária"
+        ]
+      },
+      {
+        "ordem": 3,
+        "titulo": "Instalação",
+        "passos": [
+          "Seguir procedimento de Instalação de Certificado Digital",
+          "Confirmar instalação no repositório correto (Pessoal ou Computador)",
+          "Testar autenticação com o certificado"
+        ]
+      }
+    ],
+    "tags": ["certificado", "digital", "ssl", "autenticação", "segurança"]
+  },
+  {
+    "id": 9,
+    "slug": "instalacao-certificado-digital",
+    "titulo": "Instalação de Certificado Digital",
+    "categoria": "instalacoes",
+    "catLabel": "Instalações",
+    "status": "publicado",
+    "criticidade": "Alta",
+    "owner": "Evandro da Silva",
+    "ultima_revisao": "2025-07-07",
+    "revisao_dias": 180,
+    "objetivo": "Instalar o certificado digital corporativo no repositório correto do Windows para uso em autenticação e VPN.",
+    "prerequisitos": [
+      "Arquivo .pfx do certificado disponível",
+      "Senha do certificado fornecida pela TI",
+      "Acesso administrativo à máquina"
+    ],
+    "etapas": [
+      {
+        "ordem": 1,
+        "titulo": "Importação do Certificado",
+        "passos": [
+          "Localizar o arquivo .pfx do certificado",
+          "Clicar com botão direito > Instalar PFX",
+          "Selecionar repositório: Usuário Atual ou Computador Local",
+          "Informar a senha do certificado",
+          "Selecionar Colocar todos os certificados no repositório: Pessoal",
+          "Concluir o assistente de importação"
+        ]
+      },
+      {
+        "ordem": 2,
+        "titulo": "Validação",
+        "passos": [
+          "Abrir Gerenciar Certificados do Computador (certmgr.msc)",
+          "Localizar o certificado em Pessoal > Certificados",
+          "Verificar validade e nome do titular",
+          "Testar autenticação com o certificado no sistema alvo"
+        ]
+      }
+    ],
+    "tags": ["certificado", "pfx", "ssl", "instalação", "segurança"]
+  },
+  {
+    "id": 10,
+    "slug": "transporte-equipamentos",
+    "titulo": "Transporte de Equipamentos",
+    "categoria": "processos",
+    "catLabel": "Processos",
+    "status": "publicado",
+    "criticidade": "Média",
+    "owner": "Evandro da Silva",
+    "ultima_revisao": "2025-07-07",
+    "revisao_dias": 365,
+    "objetivo": "Definir as diretrizes para transporte seguro de equipamentos de TI entre locais, embarcações e base, evitando danos físicos e perda de ativos.",
+    "etapas": [
+      {
+        "ordem": 1,
+        "titulo": "Preparação para Transporte",
+        "passos": [
+          "Fazer backup de dados críticos antes do transporte",
+          "Embalar adequadamente em case ou embalagem original",
+          "Registrar equipamentos que serão transportados no sistema",
+          "Obter autorização do gestor para saída do ativo"
+        ]
+      },
+      {
+        "ordem": 2,
+        "titulo": "Registro de Saída",
+        "passos": [
+          "Registrar saída no sistema de ativos com destino e responsável",
+          "Emitir Termo de Transporte se aplicável",
+          "Fotografar estado físico do equipamento antes da saída"
+        ]
+      },
+      {
+        "ordem": 3,
+        "titulo": "Recebimento e Conferência",
+        "passos": [
+          "Conferir estado físico ao receber",
+          "Registrar chegada no sistema de ativos",
+          "Registrar qualquer avaria identificada com fotos e chamado"
+        ]
+      }
+    ],
+    "tags": ["transporte", "logística", "equipamento", "campo", "ativo"]
+  },
+  {
+    "id": 11,
+    "slug": "view-argonaut",
+    "titulo": "View Argonaut — Instalação e Configuração",
+    "categoria": "instalacoes",
+    "catLabel": "Instalações",
+    "status": "publicado",
+    "criticidade": "Alta",
+    "owner": "Evandro da Silva",
+    "ultima_revisao": "2025-07-07",
+    "revisao_dias": 180,
+    "objetivo": "Instalar e configurar o software View para comunicação e coleta de dados dos equipamentos Argonaut da SonTek.",
+    "prerequisitos": [
+      "Licença View ativa",
+      "Driver de comunicação instalado",
+      "Instrumento Argonaut conectado"
+    ],
+    "etapas": [
+      {
+        "ordem": 1,
+        "titulo": "Instalação",
+        "passos": [
+          "Executar ViewArgonaut_Setup.exe como administrador",
+          "Seguir wizard de instalação",
+          "Instalar driver de comunicação quando solicitado",
+          "Reiniciar máquina após instalação"
+        ]
+      },
+      {
+        "ordem": 2,
+        "titulo": "Configuração de Comunicação",
+        "passos": [
+          "Conectar instrumento Argonaut via cabo serial ou USB",
+          "Abrir View e selecionar porta de comunicação",
+          "Definir baud rate conforme especificação do instrumento",
+          "Testar comunicação e validar leitura de status"
+        ]
+      }
+    ],
+    "tags": ["view", "argonaut", "sontek", "adcp", "campo"]
+  }
+]

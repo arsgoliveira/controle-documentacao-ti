@@ -1,0 +1,604 @@
+[
+  {
+    "id": 1,
+    "abbr": "PC4",
+    "name": "PC400",
+    "cat": "campo",
+    "catLabel": "Programas de Campo",
+    "status": "homologado",
+    "version": "4.2.1",
+    "fabricante": "Coda Octopus",
+    "finalidade": "Operação e comunicação com equipamentos de campo e embarcados",
+    "os": "Windows 10/11",
+    "criticidade": "Alta",
+    "owner": "TI - Infraestrutura",
+    "revisao_dias": 180,
+    "ultima_revisao": "2025-07-07",
+    "site": "https://www.coda-octopus.com",
+    "repo_interno": "\\\\servidor\\Programas\\Campo\\PC400\\",
+    "requisitos": [
+      "Acesso administrativo local",
+      "Porta USB disponível",
+      "Driver USB CH340 instalado"
+    ],
+    "dependencias": ["Driver USB CH340", "VC++ Redistributable 2019"],
+    "instalacao": [
+      "Localizar instalador em \\\\servidor\\Programas\\Campo\\PC400\\",
+      "Executar como administrador",
+      "Seguir wizard padrão — diretório: C:\\PC400\\",
+      "Instalar driver USB via pasta /Dependencias/",
+      "Reiniciar máquina",
+      "Validar comunicação com equipamento"
+    ],
+    "configuracao": [
+      "Abrir PC400",
+      "Acessar Configurações > Porta COM",
+      "Selecionar porta COM do equipamento",
+      "Definir baud rate conforme especificação do instrumento",
+      "Testar comunicação e validar recepção de dados"
+    ],
+    "troubleshooting": [
+      {"problema": "Porta COM não reconhecida", "solucao": "Verificar driver CH340 instalado e selecionar porta correta no Gerenciador de Dispositivos"},
+      {"problema": "Software não abre", "solucao": "Executar como administrador e verificar VC++ Redistributable instalado"},
+      {"problema": "Sem dados do equipamento", "solucao": "Conferir cabo USB, baud rate e configuração do instrumento"}
+    ],
+    "tags": ["campo", "comunicação", "hardware", "serial"]
+  },
+  {
+    "id": 2,
+    "abbr": "S3",
+    "name": "S3 Browser",
+    "cat": "dados",
+    "catLabel": "Dev / Dados",
+    "status": "homologado",
+    "version": "11.8.1",
+    "fabricante": "S3 Browser LLC",
+    "finalidade": "Gerenciamento de buckets Amazon S3 e transferência de arquivos",
+    "os": "Windows 8/10/11",
+    "criticidade": "Alta",
+    "owner": "TI - Infraestrutura",
+    "revisao_dias": 180,
+    "ultima_revisao": "2025-07-07",
+    "site": "https://s3browser.com",
+    "repo_interno": "\\\\servidor\\Programas\\Dev\\S3Browser\\",
+    "requisitos": [
+      "Credenciais AWS IAM com permissão ao bucket",
+      "Acesso à internet ou VPN ativa",
+      "Perfil de acesso configurado pelo responsável TI"
+    ],
+    "dependencias": [],
+    "instalacao": [
+      "Download via site oficial ou repositório interno",
+      "Executar instalador como administrador",
+      "Informar endpoint AWS na configuração inicial",
+      "Inserir Access Key e Secret Key do perfil IAM",
+      "Validar listagem de buckets",
+      "Testar upload e download de arquivo de teste"
+    ],
+    "configuracao": [
+      "Acessar Accounts > Add new account",
+      "Selecionar tipo: Amazon S3",
+      "Inserir Access Key ID e Secret Access Key fornecidos pela TI",
+      "Definir região (ex.: sa-east-1 para São Paulo)",
+      "Salvar e conectar",
+      "Validar acesso aos buckets autorizados"
+    ],
+    "troubleshooting": [
+      {"problema": "Acesso negado ao bucket", "solucao": "Verificar permissões IAM com responsável TI"},
+      {"problema": "Credenciais inválidas", "solucao": "Solicitar novas credenciais via chamado TI"},
+      {"problema": "Timeout de conexão", "solucao": "Verificar VPN ativa e conectividade com AWS"}
+    ],
+    "tags": ["aws", "s3", "cloud", "dados", "transferência"]
+  },
+  {
+    "id": 3,
+    "abbr": "OPN",
+    "name": "OpenCPN",
+    "cat": "campo",
+    "catLabel": "Programas de Campo",
+    "status": "homologado",
+    "version": "5.12.4",
+    "fabricante": "OpenCPN Project",
+    "finalidade": "Plataforma de navegação marítima para planejamento e rastreamento de rotas",
+    "os": "Windows 10/11",
+    "criticidade": "Média",
+    "owner": "TI - Campo",
+    "revisao_dias": 365,
+    "ultima_revisao": "2025-07-07",
+    "site": "https://opencpn.org",
+    "repo_interno": "\\\\servidor\\Programas\\Campo\\OpenCPN\\",
+    "requisitos": [
+      "GPS externo ou arquivo de rota disponível",
+      "Cartas náuticas instaladas",
+      "Porta COM disponível se GPS serial"
+    ],
+    "dependencias": ["Cartas náuticas BSB/ENC"],
+    "instalacao": [
+      "Executar instalador OpenCPN_Setup_5.12.4_x64.exe",
+      "Instalar pacote de cartas náuticas (pasta /CartasNauticas/)",
+      "Configurar porta GPS em Opções > Conexões",
+      "Selecionar protocolo NMEA e baud rate do GPS",
+      "Validar fix GPS na tela principal",
+      "Testar traçado de rota em área conhecida"
+    ],
+    "configuracao": [
+      "Acessar Opções > Cartas e Rotas",
+      "Adicionar diretório de cartas instaladas",
+      "Configurar unidades (nós, metros, graus)",
+      "Definir âncora de alerta, se aplicável",
+      "Salvar configuração e reiniciar"
+    ],
+    "troubleshooting": [
+      {"problema": "GPS não detectado", "solucao": "Verificar driver do adaptador serial e porta COM correta em Opções > Conexões"},
+      {"problema": "Cartas não aparecem", "solucao": "Confirmar diretório das cartas nas preferências e verificar formato BSB/ENC"},
+      {"problema": "Travamento ao abrir", "solucao": "Excluir cache em %AppData%\\opencpn e reiniciar"}
+    ],
+    "tags": ["navegação", "marítimo", "gps", "campo", "cartas"]
+  },
+  {
+    "id": 4,
+    "abbr": "DBA",
+    "name": "DBeaver",
+    "cat": "dados",
+    "catLabel": "Dev / Dados",
+    "status": "homologado",
+    "version": "24.2.0",
+    "fabricante": "DBeaver Corp",
+    "finalidade": "IDE universal para gerenciamento e consulta a bancos de dados",
+    "os": "Windows / Linux / macOS",
+    "criticidade": "Média",
+    "owner": "TI - Dados",
+    "revisao_dias": 365,
+    "ultima_revisao": "2025-07-07",
+    "site": "https://dbeaver.io",
+    "repo_interno": "\\\\servidor\\Programas\\Dev\\DBeaver\\",
+    "requisitos": [
+      "JRE 11+ (embutido na versão Community)",
+      "Credenciais do banco de dados alvo",
+      "Driver JDBC do banco (DBeaver baixa automaticamente)"
+    ],
+    "dependencias": [],
+    "instalacao": [
+      "Executar dbeaver-ce-24.2.0-x86_64-setup.exe",
+      "Seguir instalação padrão — JRE embutido será utilizado",
+      "Criar nova conexão: File > New > Database Connection",
+      "Selecionar tipo do banco (PostgreSQL, SQL Server, MySQL etc.)",
+      "Informar host, porta, base de dados e credenciais",
+      "Clicar em Testar Conexão",
+      "Executar query SELECT 1 para validar"
+    ],
+    "configuracao": [
+      "Configurar tema escuro: Window > Preferences > User Interface > Appearance",
+      "Definir codificação padrão UTF-8",
+      "Configurar auto-commit conforme ambiente (dev/prod)",
+      "Instalar extensões via Help > Install New Software"
+    ],
+    "troubleshooting": [
+      {"problema": "Driver JDBC não encontrado", "solucao": "DBeaver baixa automaticamente — verificar conexão de internet ou instalar manualmente via pasta /drivers/"},
+      {"problema": "Falha de autenticação", "solucao": "Confirmar credenciais com administrador do banco"},
+      {"problema": "Java não encontrado", "solucao": "Usar instalador com JRE embutido (Community Edition)"}
+    ],
+    "tags": ["banco de dados", "sql", "dev", "dados", "jdbc"]
+  },
+  {
+    "id": 5,
+    "abbr": "ANY",
+    "name": "AnyDesk",
+    "cat": "acesso",
+    "catLabel": "Acesso Remoto",
+    "status": "homologado",
+    "version": "8.1.0",
+    "fabricante": "AnyDesk Software GmbH",
+    "finalidade": "Acesso remoto seguro a máquinas de usuários e servidores",
+    "os": "Windows / Linux / macOS / Android / iOS",
+    "criticidade": "Alta",
+    "owner": "TI - Suporte",
+    "revisao_dias": 180,
+    "ultima_revisao": "2025-07-07",
+    "site": "https://anydesk.com",
+    "repo_interno": "\\\\servidor\\Programas\\Acesso\\AnyDesk\\",
+    "requisitos": [
+      "Licença corporativa ativa",
+      "ID AnyDesk do dispositivo remoto",
+      "Permissão do usuário ou modo desacompanhado configurado"
+    ],
+    "dependencias": [],
+    "instalacao": [
+      "Executar AnyDesk_8.1.0.exe como administrador",
+      "Selecionar Instalar AnyDesk (não usar versão portátil)",
+      "Configurar senha de acesso desacompanhado em Segurança",
+      "Registrar ID gerado na base de ativos de TI",
+      "Testar conexão de entrada e saída",
+      "Validar transferência de arquivo"
+    ],
+    "configuracao": [
+      "Acessar Configurações > Segurança",
+      "Definir senha de acesso desacompanhado",
+      "Configurar permissões: área de transferência, arquivos, áudio",
+      "Ativar início automático com Windows (servidores e máquinas de suporte)",
+      "Registrar ID na planilha de ativos de TI"
+    ],
+    "troubleshooting": [
+      {"problema": "Conexão recusada", "solucao": "Verificar se AnyDesk está em execução na máquina remota e senha correta"},
+      {"problema": "Alta latência", "solucao": "Reduzir qualidade de imagem nas configurações de performance"},
+      {"problema": "ID não encontrado", "solucao": "Confirmar ID correto e verificar conectividade de rede do destino"}
+    ],
+    "tags": ["remoto", "suporte", "acesso", "helpdesk"]
+  },
+  {
+    "id": 6,
+    "abbr": "VPN",
+    "name": "VPN Corporativa",
+    "cat": "acesso",
+    "catLabel": "Acesso Remoto",
+    "status": "homologado",
+    "version": "—",
+    "fabricante": "—",
+    "finalidade": "Acesso seguro à rede corporativa e recursos internos via túnel VPN",
+    "os": "Windows 10/11",
+    "criticidade": "Alta",
+    "owner": "TI - Infraestrutura",
+    "revisao_dias": 90,
+    "ultima_revisao": "2025-07-07",
+    "site": "—",
+    "repo_interno": "\\\\servidor\\Programas\\Acesso\\VPN\\",
+    "requisitos": [
+      "Credenciais de rede corporativa (AD)",
+      "Certificado digital instalado (se aplicável)",
+      "Acesso à internet ativo"
+    ],
+    "dependencias": ["Certificado Digital corporativo"],
+    "instalacao": [
+      "Executar instalador VPN fornecido pela TI",
+      "Informar endereço do servidor VPN (obtido com TI)",
+      "Inserir credenciais de rede corporativa",
+      "Testar conexão e validar acesso aos recursos internos",
+      "Registrar configuração na documentação do ativo"
+    ],
+    "configuracao": [
+      "Configurar perfil de conexão com servidor e porta fornecidos pela TI",
+      "Definir certificado de autenticação se exigido",
+      "Testar acesso a \\\\servidor após conexão estabelecida"
+    ],
+    "troubleshooting": [
+      {"problema": "Falha de autenticação", "solucao": "Verificar credenciais de rede e certificado digital válido"},
+      {"problema": "VPN conecta mas sem acesso aos recursos", "solucao": "Verificar rotas internas com TI Infraestrutura"},
+      {"problema": "Desconexão frequente", "solucao": "Verificar qualidade da conexão de internet e configurações de timeout"}
+    ],
+    "tags": ["vpn", "rede", "acesso", "segurança", "remoto"]
+  },
+  {
+    "id": 7,
+    "abbr": "TV",
+    "name": "TeamViewer",
+    "cat": "acesso",
+    "catLabel": "Acesso Remoto",
+    "status": "homologado",
+    "version": "15.x",
+    "fabricante": "TeamViewer GmbH",
+    "finalidade": "Acesso remoto e suporte técnico a usuários internos e externos",
+    "os": "Windows / Linux / macOS",
+    "criticidade": "Alta",
+    "owner": "TI - Suporte",
+    "revisao_dias": 180,
+    "ultima_revisao": "2025-07-07",
+    "site": "https://www.teamviewer.com",
+    "repo_interno": "\\\\servidor\\Programas\\Acesso\\TeamViewer\\",
+    "requisitos": [
+      "Licença corporativa TeamViewer ativa",
+      "ID e senha do dispositivo remoto",
+      "Conexão de internet ativa"
+    ],
+    "dependencias": [],
+    "instalacao": [
+      "Executar TeamViewer_Setup_x64.exe como administrador",
+      "Selecionar Instalação corporativa",
+      "Associar à conta corporativa durante instalação",
+      "Configurar acesso desacompanhado com senha segura",
+      "Registrar ID na base de ativos"
+    ],
+    "configuracao": [
+      "Vincular à conta TeamViewer corporativa",
+      "Configurar senha de acesso permanente",
+      "Ativar início automático com Windows",
+      "Definir permissões de acesso por grupo"
+    ],
+    "troubleshooting": [
+      {"problema": "Sessão encerrada após 5 minutos", "solucao": "Verificar licença ativa — versão gratuita tem limite de tempo"},
+      {"problema": "ID não encontrado", "solucao": "Confirmar que TeamViewer está rodando no destino"},
+      {"problema": "Bloqueado pelo firewall", "solucao": "Solicitar liberação das portas 5938 e 443 à TI Infraestrutura"}
+    ],
+    "tags": ["remoto", "suporte", "acesso", "helpdesk"]
+  },
+  {
+    "id": 8,
+    "abbr": "O365",
+    "name": "Office 365",
+    "cat": "gerais",
+    "catLabel": "Programas Gerais",
+    "status": "homologado",
+    "version": "Microsoft 365 Apps",
+    "fabricante": "Microsoft",
+    "finalidade": "Suite de produtividade corporativa — Word, Excel, PowerPoint, Outlook, Teams",
+    "os": "Windows 10/11",
+    "criticidade": "Alta",
+    "owner": "TI - Sistemas",
+    "revisao_dias": 365,
+    "ultima_revisao": "2025-07-07",
+    "site": "https://portal.office.com",
+    "repo_interno": "\\\\servidor\\Programas\\Gerais\\Office365\\",
+    "requisitos": [
+      "Licença Microsoft 365 atribuída ao usuário",
+      "Conta corporativa (e-mail @dominio.com.br)",
+      "Acesso à internet para ativação"
+    ],
+    "dependencias": [],
+    "instalacao": [
+      "Acessar portal.office.com com conta corporativa",
+      "Clicar em Instalar aplicativos > Microsoft 365",
+      "Executar o instalador baixado",
+      "Aguardar instalação (pode levar 15-30 minutos)",
+      "Abrir qualquer aplicativo e fazer login com conta corporativa",
+      "Validar ativação em Arquivo > Conta"
+    ],
+    "configuracao": [
+      "Configurar conta de e-mail no Outlook",
+      "Sincronizar OneDrive corporativo",
+      "Adicionar conta ao Teams",
+      "Configurar assinatura de e-mail padrão conforme template TI"
+    ],
+    "troubleshooting": [
+      {"problema": "Produto não licenciado", "solucao": "Verificar atribuição de licença no portal admin Microsoft 365 com TI Sistemas"},
+      {"problema": "Erro de login", "solucao": "Redefinir senha via portal corporativo ou acionar TI Suporte"},
+      {"problema": "Office não ativa", "solucao": "Executar C:\\Program Files\\Microsoft Office\\root\\Office16\\OSPPREARM.EXE como admin"}
+    ],
+    "tags": ["microsoft", "office", "produtividade", "email", "gerais"]
+  },
+  {
+    "id": 9,
+    "abbr": "HBW",
+    "name": "HOBOware",
+    "cat": "campo",
+    "catLabel": "Programas de Campo",
+    "status": "homologado",
+    "version": "3.7.26",
+    "fabricante": "Onset Computer Corporation",
+    "finalidade": "Leitura, configuração e exportação de dados de dataloggers HOBO",
+    "os": "Windows 10/11",
+    "criticidade": "Média",
+    "owner": "TI - Campo",
+    "revisao_dias": 365,
+    "ultima_revisao": "2025-07-07",
+    "site": "https://www.onsetcomp.com",
+    "repo_interno": "\\\\servidor\\Programas\\Campo\\HOBOware\\",
+    "requisitos": [
+      "Java Runtime 8+ (instalado automaticamente)",
+      "Driver USB HOBO instalado",
+      "Datalogger HOBO conectado via USB"
+    ],
+    "dependencias": ["Java Runtime 8", "Driver USB HOBO"],
+    "instalacao": [
+      "Verificar se Java 8 está instalado — caso não, instalar via /Dependencias/Java/",
+      "Executar HOBOware_Pro_3.7.26_Setup.exe como administrador",
+      "Instalar driver USB HOBO quando solicitado",
+      "Conectar logger via USB",
+      "Validar reconhecimento do dispositivo",
+      "Testar leitura e exportação em CSV"
+    ],
+    "configuracao": [
+      "Definir unidades de medida em Preferências",
+      "Configurar diretório padrão de exportação",
+      "Selecionar formato de exportação: CSV, Excel ou TXT"
+    ],
+    "troubleshooting": [
+      {"problema": "Logger não reconhecido", "solucao": "Reinstalar driver USB HOBO e testar outra porta USB"},
+      {"problema": "Erro de Java", "solucao": "Reinstalar Java Runtime 8 via /Dependencias/Java/"},
+      {"problema": "Dados corrompidos na leitura", "solucao": "Verificar integridade do logger com fabricante"}
+    ],
+    "tags": ["logger", "sensor", "campo", "dados", "hobo"]
+  },
+  {
+    "id": 10,
+    "abbr": "SMO",
+    "name": "SmartOne",
+    "cat": "campo",
+    "catLabel": "Programas de Campo",
+    "status": "validacao",
+    "version": "2.5.0",
+    "fabricante": "Globalstar",
+    "finalidade": "Gerenciamento e rastreamento de dispositivos Globalstar SmartOne via satélite",
+    "os": "Windows 10",
+    "criticidade": "Alta",
+    "owner": "TI - Campo",
+    "revisao_dias": 180,
+    "ultima_revisao": "2025-07-07",
+    "site": "https://www.globalstar.com",
+    "repo_interno": "\\\\servidor\\Programas\\Campo\\SmartOne\\",
+    "requisitos": [
+      "Conta Globalstar ativa com créditos",
+      "Acesso à internet",
+      "Dispositivo SmartOne conectado via USB"
+    ],
+    "dependencias": [],
+    "instalacao": [
+      "Executar SmartOne_Setup_2.5.0.exe",
+      "Informar credenciais da conta Globalstar durante configuração",
+      "Conectar dispositivo via USB",
+      "Validar reconhecimento automático",
+      "Testar envio de posição e confirmação de recebimento"
+    ],
+    "configuracao": [
+      "Configurar intervalo de rastreamento",
+      "Definir alertas de posição",
+      "Associar dispositivo à frota cadastrada na conta"
+    ],
+    "troubleshooting": [
+      {"problema": "Dispositivo não reconhecido", "solucao": "Verificar cabo USB e reiniciar o software"},
+      {"problema": "Sem sinal de satélite", "solucao": "Posicionar dispositivo em área com céu aberto"},
+      {"problema": "Falha no envio de posição", "solucao": "Verificar créditos na conta Globalstar"}
+    ],
+    "tags": ["rastreamento", "satélite", "campo", "globalstar"]
+  },
+  {
+    "id": 11,
+    "abbr": "HTM",
+    "name": "hterm",
+    "cat": "campo",
+    "catLabel": "Programas de Campo",
+    "status": "homologado",
+    "version": "1.2.0",
+    "fabricante": "Komunix",
+    "finalidade": "Terminal serial para comunicação com equipamentos e instrumentos de campo",
+    "os": "Windows 10/11",
+    "criticidade": "Baixa",
+    "owner": "TI - Campo",
+    "revisao_dias": 365,
+    "ultima_revisao": "2025-07-07",
+    "site": "https://www.komunix.de",
+    "repo_interno": "\\\\servidor\\Programas\\Campo\\hterm\\",
+    "requisitos": [
+      "Porta COM disponível",
+      "Driver do adaptador USB-Serial instalado",
+      "Parâmetros de comunicação do equipamento alvo"
+    ],
+    "dependencias": ["Driver adaptador USB-Serial CH340 ou FTDI"],
+    "instalacao": [
+      "Extrair hterm.zip para C:\\hterm\\ (sem instalação requerida)",
+      "Executar hterm.exe diretamente",
+      "Selecionar porta COM e configurar parâmetros: baud rate, data bits, stop bits, parity",
+      "Clicar em Conectar",
+      "Validar recepção de dados do equipamento"
+    ],
+    "configuracao": [
+      "Configurar parâmetros padrão do equipamento alvo",
+      "Ativar timestamp nos dados recebidos se necessário",
+      "Configurar log automático se aplicável"
+    ],
+    "troubleshooting": [
+      {"problema": "Porta COM não listada", "solucao": "Verificar driver do adaptador no Gerenciador de Dispositivos"},
+      {"problema": "Dados ilegíveis (caracteres estranhos)", "solucao": "Ajustar baud rate e encoding conforme manual do instrumento"},
+      {"problema": "Aplicativo não abre", "solucao": "Verificar .NET Framework instalado e executar como administrador"}
+    ],
+    "tags": ["serial", "terminal", "comunicação", "campo", "com"]
+  },
+  {
+    "id": 12,
+    "abbr": "CTD",
+    "name": "CastAway CTD",
+    "cat": "campo",
+    "catLabel": "Programas de Campo",
+    "status": "validacao",
+    "version": "3.1.0",
+    "fabricante": "SonTek / Xylem",
+    "finalidade": "Configuração, descarga e processamento de dados do CTD CastAway para perfilagem oceanográfica",
+    "os": "Windows 10/11",
+    "criticidade": "Alta",
+    "owner": "TI - Campo",
+    "revisao_dias": 180,
+    "ultima_revisao": "2025-07-07",
+    "site": "https://www.sontek.com",
+    "repo_interno": "\\\\servidor\\Programas\\Campo\\CastAwayCtd\\",
+    "requisitos": [
+      "Driver USB CastAway instalado",
+      "Instrumento CastAway conectado via USB",
+      "Licença do software ativa"
+    ],
+    "dependencias": ["Driver USB CastAway (pasta /Dependencias/)"],
+    "instalacao": [
+      "Instalar driver USB via CastAway_USB_Driver.exe",
+      "Executar CastAway_Setup_3.1.0.exe como administrador",
+      "Inserir chave de licença quando solicitado",
+      "Conectar instrumento via USB",
+      "Aguardar reconhecimento automático",
+      "Validar descarga de cast de teste e exportação em CSV"
+    ],
+    "configuracao": [
+      "Definir diretório padrão de dados",
+      "Configurar formato de exportação (CSV, ODV, CNV)",
+      "Verificar calibração do instrumento nas configurações"
+    ],
+    "troubleshooting": [
+      {"problema": "CTD não reconhecido", "solucao": "Reinstalar driver USB e verificar porta USB diferente"},
+      {"problema": "Erro de licença", "solucao": "Acionar TI para reativação da licença com SonTek"},
+      {"problema": "Dados de cast vazios", "solucao": "Verificar conectividade do instrumento e reiniciar coleta"}
+    ],
+    "tags": ["ctd", "oceanografia", "campo", "sensor", "perfilagem"]
+  },
+  {
+    "id": 13,
+    "abbr": "N++",
+    "name": "Notepad++",
+    "cat": "gerais",
+    "catLabel": "Programas Gerais",
+    "status": "homologado",
+    "version": "8.7.0",
+    "fabricante": "Don Ho",
+    "finalidade": "Editor de texto avançado com suporte a múltiplas linguagens e scripts",
+    "os": "Windows",
+    "criticidade": "Baixa",
+    "owner": "TI - Suporte",
+    "revisao_dias": 365,
+    "ultima_revisao": "2025-07-07",
+    "site": "https://notepad-plus-plus.org",
+    "repo_interno": "\\\\servidor\\Programas\\Gerais\\Notepad++\\",
+    "requisitos": ["Sem requisitos especiais"],
+    "dependencias": [],
+    "instalacao": [
+      "Executar npp.8.7.0.Installer.x64.exe",
+      "Seguir instalação padrão",
+      "Selecionar plugins adicionais se necessário: NppExec, Compare, JSON Viewer",
+      "Validar abertura de arquivo de teste",
+      "Configurar encoding padrão UTF-8 em Configurações > Preferências"
+    ],
+    "configuracao": [
+      "Definir encoding padrão UTF-8",
+      "Configurar indentação e tabs conforme padrão do projeto",
+      "Instalar tema visual escuro se preferido"
+    ],
+    "troubleshooting": [
+      {"problema": "Plugin não aparece após instalação", "solucao": "Reiniciar Notepad++ após instalar o plugin"},
+      {"problema": "Arquivo salvo com encoding errado", "solucao": "Verificar barra de status e converter encoding em Encoding > Converter para UTF-8"}
+    ],
+    "tags": ["editor", "texto", "scripts", "gerais", "dev"]
+  },
+  {
+    "id": 14,
+    "abbr": "SUL",
+    "name": "SonUtils",
+    "cat": "campo",
+    "catLabel": "Programas de Campo",
+    "status": "homologado",
+    "version": "—",
+    "fabricante": "SonTek / Xylem",
+    "finalidade": "Utilitários de configuração e firmware para equipamentos SonTek",
+    "os": "Windows 10/11",
+    "criticidade": "Média",
+    "owner": "TI - Campo",
+    "revisao_dias": 365,
+    "ultima_revisao": "2025-07-07",
+    "site": "https://www.sontek.com",
+    "repo_interno": "\\\\servidor\\Programas\\Campo\\SonUtils\\",
+    "requisitos": [
+      "Equipamento SonTek conectado (serial ou Ethernet)",
+      "Parâmetros de comunicação do instrumento"
+    ],
+    "dependencias": [],
+    "instalacao": [
+      "Executar SonUtils_Setup.exe como administrador",
+      "Seguir instalação padrão",
+      "Conectar instrumento SonTek",
+      "Selecionar tipo de instrumento e interface de comunicação",
+      "Validar comunicação e leitura de status"
+    ],
+    "configuracao": [
+      "Configurar parâmetros de comunicação (serial ou Ethernet)",
+      "Verificar versão de firmware do instrumento",
+      "Realizar atualização de firmware se necessário"
+    ],
+    "troubleshooting": [
+      {"problema": "Instrumento não encontrado", "solucao": "Verificar cabo de comunicação e porta/IP configurados"},
+      {"problema": "Firmware desatualizado", "solucao": "Baixar firmware atualizado no site SonTek e atualizar via SonUtils"}
+    ],
+    "tags": ["sontek", "firmware", "campo", "instrumento", "utilitário"]
+  }
+]
